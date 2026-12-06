@@ -1,5 +1,6 @@
 import {
   createIcons,
+  Activity,
   ArrowLeftRight,
   Atom,
   Banknote,
@@ -18,6 +19,7 @@ import {
   GitFork,
   GitMerge,
   Globe,
+  HardDrive,
   Hexagon,
   House,
   HousePlug,
@@ -29,7 +31,9 @@ import {
   ListChecks,
   Lock,
   MousePointer2,
+  Network,
   PencilRuler,
+  Radio,
   Send,
   Settings2,
   Shield,
@@ -46,6 +50,7 @@ import {
 export function initBadgeIcons() {
   createIcons({
     icons: {
+      Activity,
       ArrowLeftRight,
       Atom,
       Banknote,
@@ -64,6 +69,7 @@ export function initBadgeIcons() {
       GitFork,
       GitMerge,
       Globe,
+      HardDrive,
       Hexagon,
       House,
       HousePlug,
@@ -75,7 +81,9 @@ export function initBadgeIcons() {
       ListChecks,
       Lock,
       MousePointer2,
+      Network,
       PencilRuler,
+      Radio,
       Send,
       Settings2,
       Shield,

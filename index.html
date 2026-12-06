@@ -296,13 +296,18 @@
                                                 <span class="portfolio-card__title-text" data-i18n="portfolio.cloudManagerTitle">Cloud Manager</span>
                                             </h3>
                                             <div class="portfolio-card__description" data-i18n="portfolio.cloudManagerDescription">
-                                                Cloud platform for Schultech to remotely monitor, configure, and operate media technology in schools. It integrates with on-site hardware, surfaces analytics on device health and state, and uses a cloud proxy between the platform and classroom devices. A visual graphic editor lets teams design and apply AV configurations. Currently in active development.
+                                                Cloud platform for Schultech to remotely monitor, configure, and operate media technology in schools. It manages configurations and status of Raspberry Pi devices across 100+ schools throughout Germany, reaches sites via NetBird with Cloudflare in front, and uses a cloud proxy between the platform and classroom devices. Selected services were moved from Python to Go, cutting device and service startup from 18 seconds to 11. A visual graphic editor lets teams design and apply AV configurations. Currently in active development.
                                             </div>
                                             <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
                                                 <li><i data-lucide="atom"></i><span>React</span></li>
                                                 <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
                                                 <li><i data-lucide="braces"></i><span>Python</span></li>
                                                 <li><i data-lucide="zap"></i><span>FastAPI</span></li>
+                                                <li><i data-lucide="code"></i><span>Go</span></li>
+                                                <li><i data-lucide="container"></i><span>Docker</span></li>
+                                                <li><i data-lucide="radio"></i><span>WebSocket</span></li>
+                                                <li><i data-lucide="cloud"></i><span>Cloud Proxy</span></li>
+                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
                                                 <li><i data-lucide="chart-line"></i><span>Grafana</span></li>
                                                 <li><i data-lucide="waypoints"></i><span>System Design</span></li>
                                                 <li><i data-lucide="webhook"></i><span>REST APIs</span></li>
@@ -311,7 +316,7 @@
                                             <div class="stack">
                                                 <ul class="stack__list flow">
                                                     <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/react.svg" alt="React" title="React" width="40" height="40" loading="lazy">
+                                                        <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy">
@@ -320,10 +325,13 @@
                                                         <img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/vite.svg" alt="Vite" title="Vite" width="40" height="40" loading="lazy">
+                                                        <img class="stack__image" src="./public/icons/go.svg" alt="Go" title="Go" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/tailwind_css.svg" alt="Tailwind CSS" title="Tailwind CSS" width="40" height="40" loading="lazy">
+                                                        <img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
                                                     </li>
                                                 </ul>
                                             </div>
@@ -349,14 +357,17 @@
                                                 <span class="portfolio-card__title-text" data-i18n="portfolio.homelabTitle">HomeLab: Family Cloud &amp; Secure Backup Infrastructure</span>
                                             </h3>
                                             <div class="portfolio-card__description" data-i18n="portfolio.homelabDescription">
-                                                Engineered a private family cloud setup hosting Immich for automated iPhone media backups. Configured a secure VPN tunnel (WireGuard/Tailscale) to eliminate exposed public ports while maintaining seamless remote access. Deployed and managed containerized services using Docker and Portainer, focusing on network security, storage efficiency, and zero-trust principles.
+                                                Engineered a private family cloud setup hosting Immich for automated iPhone media backups. Secured remote access with Netbird and Cloudflare, automated provisioning with Ansible, and used Restic for backups plus Beszel for monitoring. Managed containerized services with Docker and Portainer, focusing on network security, storage efficiency, and zero-trust principles.
                                             </div>
                                             <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
                                                 <li><i data-lucide="container"></i><span>Docker</span></li>
                                                 <li><i data-lucide="layout-dashboard"></i><span>Portainer</span></li>
+                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
+                                                <li><i data-lucide="hard-drive"></i><span>Restic</span></li>
+                                                <li><i data-lucide="activity"></i><span>Beszel</span></li>
+                                                <li><i data-lucide="network"></i><span>Netbird</span></li>
+                                                <li><i data-lucide="cloud"></i><span>Cloudflare</span></li>
                                                 <li><i data-lucide="house"></i><span>Self-Hosted</span></li>
-                                                <li><i data-lucide="lock"></i><span>VPN / WireGuard</span></li>
-                                                <li><i data-lucide="shield"></i><span>Network Security</span></li>
                                                 <li><i data-lucide="terminal"></i><span>Linux Admin</span></li>
                                             </ul>
                                             <div class="stack">
@@ -365,13 +376,22 @@
                                                         <img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/restic.png" alt="Restic" title="Restic" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/beszel.svg" alt="Beszel" title="Beszel" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/netbird.svg" alt="Netbird" title="Netbird" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/cloudflare.svg" alt="Cloudflare" title="Cloudflare" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/nginx.svg" alt="Nginx" title="Nginx" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/git.svg" alt="Git" title="Git" width="40" height="40" loading="lazy">
                                                     </li>
                                                 </ul>
                                             </div>
@@ -403,6 +423,7 @@
                                                 <li><i data-lucide="atom"></i><span>React</span></li>
                                                 <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
                                                 <li><i data-lucide="zap"></i><span>FastAPI</span></li>
+                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
                                                 <li><i data-lucide="git-fork"></i><span>System Logic</span></li>
                                                 <li><i data-lucide="banknote"></i><span>Financial Data</span></li>
                                                 <li><i data-lucide="webhook"></i><span>RESTful APIs</span></li>
@@ -410,13 +431,16 @@
                                             <div class="stack">
                                                 <ul class="stack__list flow">
                                                     <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/react.svg" alt="React" title="React" width="40" height="40" loading="lazy">
+                                                        <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/vite.svg" alt="Vite" title="Vite" width="40" height="40" loading="lazy">
@@ -437,16 +461,16 @@
                                         <div class="portfolio-card__body">
                                             <div class="portfolio-card__meta">
                                                 <time class="portfolio-card__date" datetime="2024.07" data-i18n="portfolio.affiliateDate">January 2025</time>
-                                                <span class="portfolio-card__role"><i data-lucide="pencil-ruler"></i><span data-i18n="portfolio.affiliateRole">Architect &amp; Developer</span></span>
+                                                <span class="portfolio-card__role"><i data-lucide="pencil-ruler"></i><span data-i18n="portfolio.affiliateRole">Founder &amp; Lead Systems Architect</span></span>
                                             </div>
                                             <h3 class="portfolio-card__title">
-                                                <a href="https://partner.jinn-travel.com" class="portfolio-card__title-link" target="_blank" title="Open the website in new tab" data-i18n="portfolio.affiliateTitle" data-i18n-title="portfolio.openSite">B2B Affiliate &amp; Developer Integration Platform (Pet Project / MVP)</a>
+                                                <a href="https://partner.jinn-travel.com" class="portfolio-card__title-link" target="_blank" title="Open the website in new tab" data-i18n="portfolio.affiliateTitle" data-i18n-title="portfolio.openSite">B2B Affiliate &amp; Developer Integration Platform (Jinn)</a>
                                                 <span class="icon material-symbols-outlined">
                                                     open_in_new
                                                 </span>
                                             </h3>
                                             <div class="portfolio-card__description" data-i18n="portfolio.affiliateDescription">
-                                                Engineered a functional MVP for a B2B affiliate platform to practice building custom API Developer Portals. Designed and implemented secure API key generation, rate-limiting, and authentication mechanisms to enable programmatic integrations with third-party partners. Built REST endpoints to aggregate travel booking metadata and commission logic in real time, focusing on scalable backend architecture and secure data flows.
+                                                B2B affiliate and developer integration platform for Jinn Limited: secure API key generation, rate limiting, and authentication for programmatic partner integrations. REST endpoints aggregate travel booking metadata and commission logic in real time, with scalable backend architecture and secure data flows.
                                             </div>
                                             <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
                                                 <li><i data-lucide="key-round"></i><span>API Key Auth</span></li>
@@ -454,6 +478,7 @@
                                                 <li><i data-lucide="zap"></i><span>FastAPI</span></li>
                                                 <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
                                                 <li><i data-lucide="atom"></i><span>React</span></li>
+                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
                                                 <li><i data-lucide="waypoints"></i><span>System Design</span></li>
                                                 <li><i data-lucide="gauge"></i><span>Rate-Limiting</span></li>
                                                 <li><i data-lucide="git-merge"></i><span>CI/CD</span></li>
@@ -462,6 +487,10 @@
                                                 <ul class="stack__list flow">
                                                     <li class="stack__item">
                                                         <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" weight="40" height="40"
+                                                        loading="lazy">
+                                                    </li>
+                                                    <li class="stack__item">
+                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" weight="40" height="40"
                                                         loading="lazy">
                                                     </li>
                                                     <li class="stack__item">
@@ -516,7 +545,7 @@
                                         <article class="experience-card card card--hoverable">
                                             <header class="experience-header">
                                                 <h3 class="experience-card__position" data-i18n="experience.schultechRole">
-                                                    Full-Stack &amp; DevOps Engineer
+                                                    Software &amp; DevOps Engineer
                                                 </h3>
                                                 <time class="experience-card__date" datetime="2026-05" data-i18n="experience.schultechDate">May 2026 – Present</time>
                                             </header>
@@ -532,21 +561,23 @@
                                                 <span class="icon material-symbols-outlined">open_in_new</span>
                                             </div>
                                             <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.schultech1"><strong>DevOps &amp; Infrastructure:</strong> Built and maintained server infrastructure from scratch; designed and automated CI/CD pipelines for zero-downtime deployments.</li>
-                                                <li data-i18n-html="experience.schultech2"><strong>Observability:</strong> Configured system-wide monitoring and alerting dashboards using <strong>Grafana</strong> to track server health, latency, and uptime.</li>
-                                                <li data-i18n-html="experience.schultech3"><strong>Cloud Manager &amp; Security:</strong> Built an internal Cloud Manager platform, implementing enterprise <strong>SSO (OAuth2)</strong>, <strong>two-factor authentication (2FA)</strong>, and strict RBAC access policies.</li>
-                                                <li data-i18n-html="experience.schultech4"><strong>Backend &amp; API Design:</strong> Engineered scalable microservices and REST APIs using <strong>Python (FastAPI)</strong> for media technology integration in educational institutions.</li>
-                                                <li data-i18n-html="experience.schultech5"><strong>Frontend &amp; UX:</strong> Developed responsive web interfaces using <strong>React</strong> &amp; <strong>TypeScript</strong>, turning complex stakeholder requirements into intuitive tools.</li>
+                                                <li data-i18n-html="experience.schultech1"><strong>DevOps &amp; Infrastructure:</strong> Built and maintained server infrastructure from scratch with <strong>Ansible</strong>; shipped zero-downtime releases with <strong>GitHub Actions</strong>, Bash, and <strong>Docker</strong>.</li>
+                                                <li data-i18n-html="experience.schultech2"><strong>Observability:</strong> Configured <strong>Grafana</strong> monitoring and alerting for host health, container metrics, and application latency across <strong>100+ school sites</strong>.</li>
+                                                <li data-i18n-html="experience.schultech3"><strong>Cloud Manager &amp; Security:</strong> Run Cloud Manager for <strong>100+ schools</strong> in Germany — Raspberry Pi configurations and device status via <strong>NetBird</strong>, with <strong>Cloudflare</strong>, enterprise <strong>SSO (OAuth2)</strong>, <strong>2FA</strong>, and RBAC in front.</li>
+                                                <li data-i18n-html="experience.schultech4"><strong>Architecture &amp; Performance:</strong> Migrated selected services from <strong>Python</strong> to <strong>Go</strong>, cutting device and service startup from <strong>18 seconds to 11</strong>; connected on-site hardware through REST APIs (<strong>Python</strong>, <strong>PostgreSQL</strong>).</li>
+                                                <li data-i18n-html="experience.schultech5"><strong>Frontend &amp; UX:</strong> Built the day-to-day operations interfaces with <strong>React</strong> and <strong>TypeScript</strong>.</li>
                                             </ul>
                                             <div class="stack">
                                                 <ul class="stack__list flow">
                                                     <li class="stack__item"><img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/go.svg" alt="Go" title="Go" width="40" height="40" loading="lazy"></li>
                                                     <li class="stack__item"><img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy"></li>
                                                     <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy"></li>
                                                     <li class="stack__item"><img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/nginx.svg" alt="Nginx" title="Nginx" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/cloudflare.svg" alt="Cloudflare" title="Cloudflare" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/netbird.svg" alt="NetBird" title="NetBird" width="40" height="40" loading="lazy"></li>
                                                     <li class="stack__item"><img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/git.svg" alt="Git" title="Git" width="40" height="40" loading="lazy"></li>
                                                 </ul>
                                             </div>
                                         </article>
@@ -555,7 +586,7 @@
                                         <article class="experience-card card card--hoverable">
                                             <header class="experience-header">
                                                 <h3 class="experience-card__position" data-i18n="experience.polygranRole">
-                                                    Atlassian Solution &amp; Software Engineer
+                                                    Atlassian Solutions Engineer &amp; Software Developer
                                                 </h3>
                                                 <time class="experience-card__date" datetime="2025-06" data-i18n="experience.polygranDate">June 2025 – April 2026</time>
                                             </header>
@@ -566,14 +597,14 @@
                                                     title="Open the website in new tab"
                                                     data-i18n-title="portfolio.openSite"
                                                 >
-                                                    <b>Polygran</b>
+                                                    <b>Polygran GmbH</b>
                                                 </a>
                                                 <span class="icon material-symbols-outlined">open_in_new</span>
                                             </div>
                                             <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.polygran1"><strong>Infra Automation:</strong> Engineered an Ansible-based automation app to sync enterprise Atlassian instances across environments, cutting sync time from 40 to 5 minutes (87% reduction) and eliminating a single point of failure by enabling any authorized engineer to run updates safely.</li>
-                                                <li data-i18n-html="experience.polygran2"><strong>Software Development:</strong> Built the frontend for a banking application focused on freelancer management and invoice control (React/FastAPI).</li>
-                                                <li data-i18n-html="experience.polygran3"><strong>Enterprise Consulting:</strong> Managed complex Atlassian workflows and custom integrations while working directly with business stakeholders.</li>
+                                                <li data-i18n-html="experience.polygran1"><strong>Infra Automation:</strong> Cut enterprise Jira and Confluence sync from 40 minutes to 5 across production, integration, and development, and removed a single point of failure (87%, <strong>Ansible</strong>).</li>
+                                                <li data-i18n-html="experience.polygran2"><strong>Software Development:</strong> Built a multi-tenant banking dashboard for invoicing, financial analytics, and user activity (<strong>React</strong>, <strong>TypeScript</strong>, <strong>FastAPI</strong>); also the SIB dashboard for operational KPIs (<strong>FastAPI</strong>, <strong>PostgreSQL</strong>).</li>
+                                                <li data-i18n-html="experience.polygran3"><strong>Enterprise Consulting:</strong> Designed workflows, permissions, and API integrations with stakeholders (<strong>Jira</strong>, <strong>Confluence</strong>, <strong>Bitbucket</strong>, ScriptRunner).</li>
                                             </ul>
                                             <div class="stack">
                                                 <ul class="stack__list flow">
@@ -591,24 +622,54 @@
                                     <li class="experience__item grid-item">
                                         <article class="experience-card card card--hoverable">
                                             <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.ameRole">
-                                                    IT Project Manager Trainee
+                                                <h3 class="experience-card__position" data-i18n="experience.jinnRole">
+                                                    Founder &amp; Lead Systems Architect
                                                 </h3>
-                                                <time class="experience-card__date" datetime="2024-02" data-i18n="experience.ameDate">February 2024 – April 2024</time>
+                                                <time class="experience-card__date" datetime="2024-07" data-i18n="experience.jinnDate">July 2024 – April 2026</time>
                                             </header>
                                             <div class="experience-card__title">
-                                                <a href="https://ame-creativeengineers.com"
+                                                <a href="https://partner.jinn-travel.com"
                                                     class="experience-card__title-link"
                                                     target="_blank"
                                                     title="Open the website in new tab"
                                                     data-i18n-title="portfolio.openSite"
                                                 >
-                                                    <b>ÂME Creative Engineers / Neue Fische</b>
+                                                    <b>Jinn Limited LLC</b>
                                                 </a>
                                                 <span class="icon material-symbols-outlined">open_in_new</span>
                                             </div>
                                             <ul class="experience-highlights">
-                                                <li data-i18n="experience.ame1">Completed 180+ hours of agile management training, leading stakeholder analysis and delivery process optimizations.</li>
+                                                <li data-i18n-html="experience.jinn1"><strong>Platform:</strong> Built the travel platform and took production from an empty server to automated releases (<strong>TypeScript</strong>, <strong>Nginx</strong>, PM2, DNS).</li>
+                                                <li data-i18n-html="experience.jinn2"><strong>Integrations:</strong> Designed custom REST connections from the B2B affiliate platform to external travel systems (API keys, rate limits, Prisma, Graphile Worker).</li>
+                                                <li data-i18n-html="experience.jinn3"><strong>Delivery:</strong> Automated build and deployment with <strong>GitHub Actions</strong> and set the boundaries other engineers use to maintain the code.</li>
+                                            </ul>
+                                            <div class="stack">
+                                                <ul class="stack__list flow">
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/nginx.svg" alt="Nginx" title="Nginx" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/git.svg" alt="Git" title="Git" width="40" height="40" loading="lazy"></li>
+                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy"></li>
+                                                </ul>
+                                            </div>
+                                        </article>
+                                    </li>
+                                    <li class="experience__item grid-item">
+                                        <article class="experience-card card card--hoverable">
+                                            <header class="experience-header">
+                                                <h3 class="experience-card__position" data-i18n="experience.tuiRole">
+                                                    Head of Department
+                                                </h3>
+                                                <time class="experience-card__date" datetime="2024-04" data-i18n="experience.tuiDate">April 2024 – August 2024</time>
+                                            </header>
+                                            <div class="experience-card__title">
+                                                <span class="experience-card__title-link">
+                                                    <b>TUI Group Schweiz</b>
+                                                </span>
+                                            </div>
+                                            <ul class="experience-highlights">
+                                                <li data-i18n="experience.tui1">Led departmental processes for a TUI Group operation: KPI analysis, workflows between teams, and day-to-day targets with neighbouring teams.</li>
                                             </ul>
                                             <div class="stack">
                                                 <ul class="stack__list flow">
@@ -641,7 +702,7 @@
                                                 <span class="icon material-symbols-outlined">open_in_new</span>
                                             </div>
                                             <ul class="experience-highlights">
-                                                <li data-i18n="experience.wemake1">Developed modern web applications using React and TypeScript; designed a reusable UI component library that accelerated development speed by 30%.</li>
+                                                <li data-i18n-html="experience.wemake1">Built responsive web applications, including a reusable UI library that shortened feature delivery by about 30% (<strong>React</strong>, <strong>TypeScript</strong>).</li>
                                             </ul>
                                             <div class="stack">
                                                 <ul class="stack__list flow">
