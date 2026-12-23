@@ -8,7 +8,6 @@
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 100;
-    transform: faidin;
 }
 
 .pop_up_container {
@@ -45,9 +44,8 @@
 
 .pop_up_body > p {
     max-width: 100%;
-    font-family: var(--font-family-accent);
-    font-weight: 300;
-    font-size: 1.2rem;
+    font-weight: 600;
+    font-size: 1.4rem;
     line-height: 1.45;
     margin: 0 28px 12px 0;
     text-align: left;
@@ -99,15 +97,12 @@
     }
 }
 
-
-
-
 .pop_up_body label {
-    display: none;
-}
-
-.submit {
-    margin: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
 .grid-container {
@@ -232,8 +227,6 @@ html:not(.litemode) .altcha-widget {
     align-items: center;
     width: 50%;
     margin: 0 auto;
-    color: var(--color-text);
-    background-color: var(--color-accent);
 }
 
 @media (max-width: 48rem) {

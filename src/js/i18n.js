@@ -145,9 +145,3 @@ document.addEventListener("click", (event) => {
   if (!button?.dataset.lang) return;
   setLocale(button.dataset.lang);
 });
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initI18n);
-} else {
-  initI18n();
-}

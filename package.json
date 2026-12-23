@@ -9,20 +9,17 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.21",
-    "scss": "^0.2.4",
     "vite": "^6.2.0"
   },
   "dependencies": {
+    "@fontsource-variable/m-plus-code-latin": "^5.3.1",
+    "@fontsource-variable/rubik": "^5.3.1",
     "@neondatabase/serverless": "^0.10.4",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "altcha": "^3.2.2",
     "altcha-lib": "^2.4.0",
-    "glightbox": "^3.3.1",
-    "gsap": "^3.12.7",
     "lucide": "^1.43.0",
-    "suncalc": "^1.9.0",
     "toastify-js": "^1.12.0"
   },
   "packageManager": "pnpm@11.2.2+sha512.36e6621fad506178936455e70247b8808ef4ec25797a9f437a93281a020484e2607f6a469a22e982987c3dbb8866e3071514ab10a4a1749e06edcd1ec118436f"

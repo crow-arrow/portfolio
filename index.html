@@ -1,833 +1,360 @@
 <!DOCTYPE html>
-<html lang="en" style="--vh: 9.94px; --headerHeight: 88px;">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Amal Yuldashev — Solutions Engineer &amp; Full-Stack / DevOps Specialist</title>
-        <meta name="description" content="Amal Yuldashev — Solutions Engineer &amp; Full-Stack / DevOps Specialist. Building scalable web products, automating cloud infrastructure, and bridging technical architectures with real-world business needs.">
+        <title data-i18n="meta.title"></title>
+        <meta name="description" content="%meta.description%">
         <meta name="author" content="Amal Yuldashev">
-        <meta name="keywords" content="Solutions Engineer, Full-Stack Engineer, DevOps, FastAPI, React, TypeScript, Ansible, Grafana, CI/CD, Atlassian, Infrastructure Architecture">
         <link rel="canonical" href="https://amal-yuldashev.com/">
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://amal-yuldashev.com/">
-        <meta property="og:title" content="Amal Yuldashev — Solutions Engineer &amp; Full-Stack / DevOps Specialist">
-        <meta property="og:description" content="Building scalable web products, automating cloud infrastructure, and bridging technical architectures with real-world business needs.">
-        <meta property="og:image" content="/public/images/preview.svg">
+        <meta property="og:title" content="%meta.title%">
+        <meta property="og:description" content="%meta.ogDescription%">
+        <meta property="og:image" content="https://amal-yuldashev.com/images/og.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Amal Yuldashev — Solutions Engineer &amp; Full-Stack / DevOps Specialist">
-        <meta name="twitter:description" content="Building scalable web products, automating cloud infrastructure, and bridging technical architectures with real-world business needs.">
-        <meta name="twitter:image" content="/public/images/preview.svg">
-        <meta name="date" content="2026-09-09T00:00:00+00:00" scheme="ISO 8601">
-        <link rel="shortcut icon" href="./public/images/favicon.ico" type="image/x-icon" />
-        <link rel="apple-touch-icon" sizes="180x180" href="./public/images/apple-touch-icon.png">
+        <meta name="twitter:title" content="%meta.title%">
+        <meta name="twitter:description" content="%meta.ogDescription%">
+        <meta name="twitter:image" content="https://amal-yuldashev.com/images/og.png">
+        <link rel="icon" href="./public/images/favicon.ico" sizes="any">
         <link rel="icon" type="image/png" sizes="32x32" href="./public/images/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="./public/images/favicon-16x16.png">
-        <link rel="apple-touch-icon-precomposed" href="./public/images/apple-touch-icon.png">
-        <link rel="stylesheet" href="./src/css/styles.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
-    </head>
-    <body>
-        <div class="preloader" id="preloader">
-            <div class="preloader__block">
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-            </div>
-            <div class="preloader__block">
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-            </div>
-            <div class="preloader__block">
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-            </div>
-            <div class="preloader__block">
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-                <div class="preloader__cube"></div>
-            </div>
-        </div>
+        <link rel="apple-touch-icon" sizes="180x180" href="./public/images/apple-touch-icon.png">
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Amal Yuldashev",
+            "jobTitle": "DevOps Engineer",
+            "url": "https://amal-yuldashev.com/",
+            "sameAs": ["https://github.com/crow-arrow", "https://www.linkedin.com/in/amalyuldashev/"],
+            "knowsAbout": ["DevOps", "Infrastructure as Code", "Ansible", "Docker", "CI/CD", "Linux", "Observability"]
+        }
+        </script>
         <script>
+            // Set the theme before the first paint: the saved choice, else light by day and dark by night.
             (function () {
-                var pre = document.getElementById("preloader");
-                if (!pre) return;
-                pre.addEventListener("animationend", function (e) {
-                    if (e.target !== pre) return;
-                    pre.style.display = "none";
-                    pre.style.pointerEvents = "none";
-                    pre.setAttribute("aria-hidden", "true");
-                });
+                var theme = null;
+                try { theme = localStorage.getItem("theme"); } catch (e) {}
+                var hour = new Date().getHours();
+                if (!theme) theme = hour >= 6 && hour < 19 ? "light" : "dark";
+                document.documentElement.classList.toggle("litemode", theme === "light");
             })();
         </script>
+        <link rel="stylesheet" href="./src/css/styles.css">
+    </head>
+    <body>
+        <a class="skip" href="#main" data-i18n="nav.skip"></a>
         <header class="header">
             <div class="header__inner container">
-                <a class="header-logo" href="/" aria-label="Home Page" id="home" data-i18n-aria="nav.home">
-                    <svg width="153" height="30" viewBox="0 0 153 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12.5 21.6406C12.5 20.7656 12.7969 20.0312 13.3906 19.4375C14.0156 18.8125 14.7656 18.5 15.6406 18.5H22.8125L21.5938 15.0312C21.0938 13.75 20.5938 12.5469 20.0938 11.4219C19.625 10.2656 19.0781 9.21875 18.4531 8.28125C17.8906 7.34375 17.25 6.84375 16.5312 6.78125C15.7812 6.84375 15.1094 7.34375 14.5156 8.28125C13.9219 9.21875 13.375 10.2656 12.875 11.4219C12.4062 12.5469 11.9219 13.75 11.4219 15.0312L6.96875 27.2188C6.65625 27.875 6.25 28.4219 5.75 28.8594C5.28125 29.2656 4.5625 29.4688 3.59375 29.4688C2.6875 29.4688 1.9375 29.1562 1.34375 28.5312C0.78125 27.9062 0.53125 27.1562 0.59375 26.2812C0.625 25.875 0.71875 25.5 0.875 25.1562L6.03125 11.8438C7.46875 8.34375 8.90625 5.51562 10.3438 3.35938C11.75 1.23438 13.8125 0.15625 16.5312 0.125C19.2188 0.15625 21.2656 1.23438 22.6719 3.35938C24.1094 5.45312 25.5469 8.28125 26.9844 11.8438L32.1406 25.1562C32.2969 25.5 32.3906 25.875 32.4219 26.2812C32.4844 27.1562 32.2188 27.9062 31.625 28.5312C31.0625 29.1562 30.3281 29.4688 29.4219 29.4688C28.3906 29.4688 27.625 29.2656 27.125 28.8594C26.6562 28.4219 26.2656 27.875 25.9531 27.2188L25.0625 24.7812H15.6406C14.7656 24.7812 14.0312 24.4688 13.4375 23.8438C12.8125 23.25 12.5 22.5156 12.5 21.6406ZM47.0469 6.92188C48.1406 6.92188 49.2031 7.10938 50.2344 7.48438C51.2969 7.85938 52.3125 8.40625 53.2812 9.125C53.4375 9.28125 53.6094 9.4375 53.7969 9.59375C53.9531 9.4375 54.125 9.28125 54.3125 9.125C55.2812 8.40625 56.2812 7.85938 57.3125 7.48438C58.375 7.10938 59.4375 6.92188 60.5 6.92188C61.5938 6.92188 62.6562 7.10938 63.6875 7.48438C64.75 7.85938 65.75 8.42188 66.6875 9.17188C67.6562 9.89062 68.5 10.8594 69.2188 12.0781C69.9688 13.2969 70.3438 14.75 70.3438 16.4375V26.4219C70.1562 28.2969 69.125 29.3125 67.25 29.4688C66.375 29.4688 65.6094 29.1875 64.9531 28.625C64.3281 28.0312 64.0156 27.2969 64.0156 26.4219V16.8125C64.0156 16.0625 63.875 15.4375 63.5938 14.9375C63.3125 14.4062 63 14 62.6562 13.7188C62.3125 13.4062 61.9531 13.1875 61.5781 13.0625C61.2031 12.9062 60.8281 12.8281 60.4531 12.8281C60.0781 12.8281 59.7031 12.9062 59.3281 13.0625C58.9844 13.1875 58.6406 13.4062 58.2969 13.7188C57.9531 14 57.6406 14.4062 57.3594 14.9375C57.0781 15.4375 56.9219 16.0625 56.8906 16.8125V26.4219C56.7031 28.2969 55.6719 29.3125 53.7969 29.4688C52.9219 29.4688 52.1562 29.1875 51.5 28.625C50.875 28.0312 50.5625 27.2969 50.5625 26.4219V16.8125C50.5625 16.0625 50.4219 15.4375 50.1406 14.9375C49.8594 14.4062 49.5469 14 49.2031 13.7188C48.8594 13.4062 48.5 13.1875 48.125 13.0625C47.75 12.9062 47.375 12.8281 47 12.8281C46.625 12.8281 46.25 12.9062 45.875 13.0625C45.5312 13.1875 45.1875 13.4062 44.8438 13.7188C44.5 14 44.1875 14.4062 43.9062 14.9375C43.625 15.4375 43.4688 16.0625 43.4375 16.8125V26.4219C43.2812 28.2969 42.2656 29.3125 40.3906 29.4688C39.5156 29.4688 38.75 29.1875 38.0938 28.625C37.4688 28.0312 37.1562 27.2969 37.1562 26.4219V16.4375C37.2188 14.75 37.6094 13.2969 38.3281 12.0781C39.0469 10.8594 39.8906 9.89062 40.8594 9.17188C41.8281 8.42188 42.8281 7.85938 43.8594 7.48438C44.9219 7.10938 45.9844 6.92188 47.0469 6.92188ZM102.359 26.4219V15.125C102.359 14.3438 101.953 13.9375 101.141 13.9062H84.7344C84.1406 13.9375 83.625 14.2031 83.1875 14.7031C82.75 15.1719 82.4219 15.7344 82.2031 16.3906C82.0156 17.0156 81.9219 17.6562 81.9219 18.3125C81.9219 18.9375 82.0156 19.5781 82.2031 20.2344C82.4219 20.8594 82.75 21.4219 83.1875 21.9219C83.625 22.3906 84.1406 22.625 84.7344 22.625H96.7344C97.6094 22.625 98.3438 22.9375 98.9375 23.5625C99.5625 24.1562 99.875 24.8906 99.875 25.7656C99.875 26.6406 99.5625 27.375 98.9375 27.9688C98.3438 28.5938 97.6094 28.9062 96.7344 28.9062H84.9219C82.7344 28.875 80.9219 28.2656 79.4844 27.0781C78.0781 25.8594 77.0625 24.5 76.4375 23C75.8438 21.4688 75.5469 19.8906 75.5469 18.2656C75.5469 16.7031 75.8594 15.1719 76.4844 13.6719C77.1094 12.1406 78.125 10.7812 79.5312 9.59375C80.9375 8.375 83.0156 7.71875 85.7656 7.625H105.453C106.328 7.625 107.078 7.92188 107.703 8.51562C108.328 9.07812 108.656 9.79688 108.688 10.6719V26.4219C108.688 27.2969 108.359 28.0312 107.703 28.625C107.078 29.1875 106.328 29.4688 105.453 29.4688C103.578 29.3125 102.547 28.2969 102.359 26.4219ZM117.969 0.5C118.812 0.53125 119.531 0.84375 120.125 1.4375C120.719 2 121.031 2.70312 121.062 3.54688V26.5156C120.875 28.3906 119.844 29.4062 117.969 29.5625C117.094 29.5625 116.328 29.2812 115.672 28.7188C115.047 28.125 114.734 27.3906 114.734 26.5156V3.54688C114.766 2.67188 115.094 1.95312 115.719 1.39062C116.344 0.796875 117.094 0.5 117.969 0.5Z" fill="currentColor"/>
-                        <path d="M147.844 29.6562C146.594 29.6562 145.547 29.2188 144.703 28.3438C143.891 27.4688 143.484 26.375 143.484 25.0625C143.484 23.75 143.891 22.6562 144.703 21.7812C145.547 20.9062 146.594 20.4688 147.844 20.4688C149.094 20.4688 150.141 20.9062 150.984 21.7812C151.828 22.6562 152.25 23.75 152.25 25.0625C152.25 26.375 151.828 27.4688 150.984 28.3438C150.141 29.2188 149.094 29.6562 147.844 29.6562Z" fill="#FF6900"/>
-                    </svg>
-                </a>
-                <nav class="header-menu hiden-mobile">
-                    <ol class="header-menu-list">
-                        <li class="header-menu-item">
-                            <a class="header-menu-link active" href="#about" data-i18n="nav.about">About</a>
-                        </li>
-                        <li class="header-menu-item">
-                            <a class="header-menu-link" href="#skills" data-i18n="nav.skills">Skills</a>
-                        </li>
-                        <li class="header-menu-item">
-                            <a class="header-menu-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-                        </li>
-                        <li class="header-menu-item">
-                            <a class="header-menu-link" href="#experience" data-i18n="nav.experience">Experience</a>
-                        </li>
-                    </ol>
+                <a class="header__logo" href="/" id="home" data-i18n-aria="nav.home"><svg width="153" height="30" viewBox="0 0 153 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 21.6406C12.5 20.7656 12.7969 20.0312 13.3906 19.4375C14.0156 18.8125 14.7656 18.5 15.6406 18.5H22.8125L21.5938 15.0312C21.0938 13.75 20.5938 12.5469 20.0938 11.4219C19.625 10.2656 19.0781 9.21875 18.4531 8.28125C17.8906 7.34375 17.25 6.84375 16.5312 6.78125C15.7812 6.84375 15.1094 7.34375 14.5156 8.28125C13.9219 9.21875 13.375 10.2656 12.875 11.4219C12.4062 12.5469 11.9219 13.75 11.4219 15.0312L6.96875 27.2188C6.65625 27.875 6.25 28.4219 5.75 28.8594C5.28125 29.2656 4.5625 29.4688 3.59375 29.4688C2.6875 29.4688 1.9375 29.1562 1.34375 28.5312C0.78125 27.9062 0.53125 27.1562 0.59375 26.2812C0.625 25.875 0.71875 25.5 0.875 25.1562L6.03125 11.8438C7.46875 8.34375 8.90625 5.51562 10.3438 3.35938C11.75 1.23438 13.8125 0.15625 16.5312 0.125C19.2188 0.15625 21.2656 1.23438 22.6719 3.35938C24.1094 5.45312 25.5469 8.28125 26.9844 11.8438L32.1406 25.1562C32.2969 25.5 32.3906 25.875 32.4219 26.2812C32.4844 27.1562 32.2188 27.9062 31.625 28.5312C31.0625 29.1562 30.3281 29.4688 29.4219 29.4688C28.3906 29.4688 27.625 29.2656 27.125 28.8594C26.6562 28.4219 26.2656 27.875 25.9531 27.2188L25.0625 24.7812H15.6406C14.7656 24.7812 14.0312 24.4688 13.4375 23.8438C12.8125 23.25 12.5 22.5156 12.5 21.6406ZM47.0469 6.92188C48.1406 6.92188 49.2031 7.10938 50.2344 7.48438C51.2969 7.85938 52.3125 8.40625 53.2812 9.125C53.4375 9.28125 53.6094 9.4375 53.7969 9.59375C53.9531 9.4375 54.125 9.28125 54.3125 9.125C55.2812 8.40625 56.2812 7.85938 57.3125 7.48438C58.375 7.10938 59.4375 6.92188 60.5 6.92188C61.5938 6.92188 62.6562 7.10938 63.6875 7.48438C64.75 7.85938 65.75 8.42188 66.6875 9.17188C67.6562 9.89062 68.5 10.8594 69.2188 12.0781C69.9688 13.2969 70.3438 14.75 70.3438 16.4375V26.4219C70.1562 28.2969 69.125 29.3125 67.25 29.4688C66.375 29.4688 65.6094 29.1875 64.9531 28.625C64.3281 28.0312 64.0156 27.2969 64.0156 26.4219V16.8125C64.0156 16.0625 63.875 15.4375 63.5938 14.9375C63.3125 14.4062 63 14 62.6562 13.7188C62.3125 13.4062 61.9531 13.1875 61.5781 13.0625C61.2031 12.9062 60.8281 12.8281 60.4531 12.8281C60.0781 12.8281 59.7031 12.9062 59.3281 13.0625C58.9844 13.1875 58.6406 13.4062 58.2969 13.7188C57.9531 14 57.6406 14.4062 57.3594 14.9375C57.0781 15.4375 56.9219 16.0625 56.8906 16.8125V26.4219C56.7031 28.2969 55.6719 29.3125 53.7969 29.4688C52.9219 29.4688 52.1562 29.1875 51.5 28.625C50.875 28.0312 50.5625 27.2969 50.5625 26.4219V16.8125C50.5625 16.0625 50.4219 15.4375 50.1406 14.9375C49.8594 14.4062 49.5469 14 49.2031 13.7188C48.8594 13.4062 48.5 13.1875 48.125 13.0625C47.75 12.9062 47.375 12.8281 47 12.8281C46.625 12.8281 46.25 12.9062 45.875 13.0625C45.5312 13.1875 45.1875 13.4062 44.8438 13.7188C44.5 14 44.1875 14.4062 43.9062 14.9375C43.625 15.4375 43.4688 16.0625 43.4375 16.8125V26.4219C43.2812 28.2969 42.2656 29.3125 40.3906 29.4688C39.5156 29.4688 38.75 29.1875 38.0938 28.625C37.4688 28.0312 37.1562 27.2969 37.1562 26.4219V16.4375C37.2188 14.75 37.6094 13.2969 38.3281 12.0781C39.0469 10.8594 39.8906 9.89062 40.8594 9.17188C41.8281 8.42188 42.8281 7.85938 43.8594 7.48438C44.9219 7.10938 45.9844 6.92188 47.0469 6.92188ZM102.359 26.4219V15.125C102.359 14.3438 101.953 13.9375 101.141 13.9062H84.7344C84.1406 13.9375 83.625 14.2031 83.1875 14.7031C82.75 15.1719 82.4219 15.7344 82.2031 16.3906C82.0156 17.0156 81.9219 17.6562 81.9219 18.3125C81.9219 18.9375 82.0156 19.5781 82.2031 20.2344C82.4219 20.8594 82.75 21.4219 83.1875 21.9219C83.625 22.3906 84.1406 22.625 84.7344 22.625H96.7344C97.6094 22.625 98.3438 22.9375 98.9375 23.5625C99.5625 24.1562 99.875 24.8906 99.875 25.7656C99.875 26.6406 99.5625 27.375 98.9375 27.9688C98.3438 28.5938 97.6094 28.9062 96.7344 28.9062H84.9219C82.7344 28.875 80.9219 28.2656 79.4844 27.0781C78.0781 25.8594 77.0625 24.5 76.4375 23C75.8438 21.4688 75.5469 19.8906 75.5469 18.2656C75.5469 16.7031 75.8594 15.1719 76.4844 13.6719C77.1094 12.1406 78.125 10.7812 79.5312 9.59375C80.9375 8.375 83.0156 7.71875 85.7656 7.625H105.453C106.328 7.625 107.078 7.92188 107.703 8.51562C108.328 9.07812 108.656 9.79688 108.688 10.6719V26.4219C108.688 27.2969 108.359 28.0312 107.703 28.625C107.078 29.1875 106.328 29.4688 105.453 29.4688C103.578 29.3125 102.547 28.2969 102.359 26.4219ZM117.969 0.5C118.812 0.53125 119.531 0.84375 120.125 1.4375C120.719 2 121.031 2.70312 121.062 3.54688V26.5156C120.875 28.3906 119.844 29.4062 117.969 29.5625C117.094 29.5625 116.328 29.2812 115.672 28.7188C115.047 28.125 114.734 27.3906 114.734 26.5156V3.54688C114.766 2.67188 115.094 1.95312 115.719 1.39062C116.344 0.796875 117.094 0.5 117.969 0.5Z" fill="currentColor"/><path d="M147.844 29.6562C146.594 29.6562 145.547 29.2188 144.703 28.3438C143.891 27.4688 143.484 26.375 143.484 25.0625C143.484 23.75 143.891 22.6562 144.703 21.7812C145.547 20.9062 146.594 20.4688 147.844 20.4688C149.094 20.4688 150.141 20.9062 150.984 21.7812C151.828 22.6562 152.25 23.75 152.25 25.0625C152.25 26.375 151.828 27.4688 150.984 28.3438C150.141 29.2188 149.094 29.6562 147.844 29.6562Z" fill="#FF6900"/></svg></a>
+                <nav class="nav" id="nav" data-i18n-aria="nav.menu">
+                    <ul>
+                        <li><a class="nav__link" href="#projects" data-i18n="nav.projects"></a></li>
+                        <li><a class="nav__link" href="#skills" data-i18n="nav.skills"></a></li>
+                        <li><a class="nav__link" href="#experience" data-i18n="nav.experience"></a></li>
+                        <li><a class="nav__link" href="#about" data-i18n="nav.about"></a></li>
+                    </ul>
                 </nav>
-
-                <div class="header-actions">
+                <div class="header__actions">
                     <div class="lang-switch" role="group" data-locale="en" data-i18n-aria="nav.language">
-                        <span class="lang-switch__glider" aria-hidden="true"></span>
                         <button type="button" class="lang-switch__btn is-active" data-lang="en" aria-pressed="true">EN</button>
                         <button type="button" class="lang-switch__btn" data-lang="de" aria-pressed="false">DE</button>
                     </div>
-                    <button class="button theme-switch" id="theme-switch">
-                        <span class="icon material-symbols-outlined" id="theme-dark">
-                            dark_mode
-                        </span>
-                        <span class="icon material-symbols-outlined" id="theme-light">
-                            light_mode
-                        </span>
-                    </button>
+                    <button type="button" class="icon-btn" id="theme-switch" data-i18n-aria="nav.theme"><span class="only-dark"><i data-lucide="sun"></i></span><span class="only-light"><i data-lucide="moon"></i></span></button>
+                    <button type="button" class="btn btn--primary btn--small js-open-popup" id="open_pop_up" data-i18n="nav.hireMe"></button>
+                    <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false" data-i18n-aria="nav.menu"><span class="nav-toggle__open"><i data-lucide="menu"></i></span><span class="nav-toggle__close"><i data-lucide="x"></i></span></button>
                 </div>
-                <button class="header-button button" type="button">
-                    <a href="#contact" id="open_pop_up" class="header-button-link js-open-popup">
-                        <i data-lucide="send" class="header-button-icon" aria-hidden="true"></i>
-                        <span class="header-button-label" data-i18n="nav.hireMe">Hire me</span>
-                    </a>
-                </button>
             </div>
         </header>
-        <main class="main-content">
-            <div class="material-menu-wrapper visible-mobile">
-                <div class="material-menu">
-                    <div class="material-btn">
-                        <div class="material-hamburger">
-                            <div class="material-patty"></div>
-                            <div class="material-patty"></div>
-                            <div class="material-patty"></div>
-                        </div>
+        <main id="main">
+            <section class="hero container" id="hero">
+                <div class="hero__text">
+                    <p class="eyebrow" data-i18n="hero.role"></p>
+                    <h1 data-i18n="hero.title"></h1>
+                    <p class="hero__lead" data-i18n="hero.lead"></p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary" href="/api/cv?lang=en" data-cv-link target="_blank" rel="noopener noreferrer"><i data-lucide="file-text"></i><span data-i18n="hero.viewCv"></span></a>
+                        <a class="btn btn--ghost" href="https://github.com/crow-arrow" target="_blank" rel="noopener"><i data-lucide="code"></i><span>GitHub</span></a>
+                        <a class="btn btn--ghost" href="https://www.linkedin.com/in/amalyuldashev/" target="_blank" rel="noopener"><i data-lucide="arrow-up-right"></i><span>LinkedIn</span></a>
                     </div>
-                    <div class="material-content">
-                        <nav>
-                            <ul class="menu-open menu-items">
-                                <li class="mobile-menu-item">
-                                    <a href="#about" class="menu-item-link">
-                                        <i class="material-symbols-outlined">
-                                            self_improvement
-                                        </i>
-                                    </a>
-                                </li>
-                                <li class="mobile-menu-item">
-                                    <a href="#skills" class="menu-item-link">
-                                        <i class="material-symbols-outlined">
-                                            trophy
-                                        </i>
-                                    </a>
-                                </li>
-                                <li class="mobile-menu-item">
-                                    <a href="#portfolio" class="menu-item-link">
-                                        <i class="material-symbols-outlined">
-                                            flash_on
-                                        </i>
-                                    </a>
-                                </li>
-                                <li class="mobile-menu-item">
-                                    <a href="#experience" class="menu-item-link">
-                                        <i class="material-symbols-outlined">
-                                            work
-                                        </i>
-                                    </a>
-                                </li>
+                    <p class="hero__note"><i data-lucide="map-pin"></i><span data-i18n="hero.note"></span></p>
+                </div>
+                <div class="hero__photo"><img src="./public/images/profile.avif" width="500" height="500" fetchpriority="high" data-i18n-alt="hero.portraitAlt"></div>
+                <ul class="metrics">
+                    <li><b data-i18n="hero.m1v"></b><span data-i18n="hero.m1"></span></li>
+                    <li><b data-i18n="hero.m2v"></b><span data-i18n="hero.m2"></span></li>
+                    <li><b data-i18n="hero.m3v"></b><span data-i18n="hero.m3"></span></li>
+                    <li><b data-i18n="hero.m4v"></b><span data-i18n="hero.m4"></span></li>
+                </ul>
+            </section>
+            <section class="section container" id="projects">
+                <header class="section__head"><p class="eyebrow" data-i18n="projects.eyebrow"></p><h2 data-i18n="projects.title"></h2></header>
+                <div class="projects">
+                    <article class="project" id="project-homelab">
+                        <div class="project__text">
+                            <p class="project__meta" data-i18n="projects.homelab.meta"></p>
+                            <h3 class="project__title" data-i18n="projects.homelab.title"></h3>
+                            <p class="project__lead" data-i18n="projects.homelab.lead"></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="projects.homelab.b1"></li>
+                                <li data-i18n-html="projects.homelab.b2"></li>
+                                <li data-i18n-html="projects.homelab.b3"></li>
+                                <li data-i18n-html="projects.homelab.b4"></li>
                             </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-            <div class="content-sections">
-                <section class="section about" id="hero">
-                    <div class="hero-sticker">
-                        <div class="sticker-bubble">
-                            <p class="sticker-text" data-i18n="hero.sticker">Hi! I'm Amal — Solutions Engineer &amp; Full-Stack / DevOps Specialist.</p>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Docker</li><li>Restic / Backrest</li><li>NetBird</li><li>Beszel</li><li>Healthchecks</li><li>systemd</li><li>CI</li></ul>
+                            <a class="btn btn--ghost" href="https://github.com/crow-arrow/ansible-demo" target="_blank" rel="noopener"><i data-lucide="code"></i><span data-i18n="projects.viewCode"></span></a>
                         </div>
-                    </div>
-                    <div class="hero__inner container">
-                        <div class="title-body">
-                            <h1 class="about-title">
-                                <div class="live-typing" data-i18n="hero.title">Building scalable solutions focused on performance, UX, and clean architecture.</div>
-                            </h1>
-                            <a
-                                href="/api/cv?lang=en"
-                                class="check-button button"
-                                data-cv-link
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <i data-lucide="download"></i>
-                                <span data-i18n="hero.viewCv">View CV</span>
-                            </a>
-                        </div>
-                        <div class="hero-section">
-                            <img class="profile-picture" src="./public/images/profile.avif" alt="Portrait of Amal Yuldashev" width="500" height="500" data-i18n-alt="hero.portraitAlt">
-                        </div>
-                    </div>
-                </section>
-                <section class="section bio" id="about">
-                    <div class="bio-inner container">
-                        <header class="section-header">
-                            <h2 class="bio-title">
-                                <span data-i18n="about.titlePrefix">About</span>
-                                <span class="accent-color" data-i18n="about.titleAccent">me</span>
-                            </h2>
-                        </header>
-                        <p class="bio-text" data-i18n="about.bio">I'm a Full-Stack &amp; DevOps Engineer specializing in Python (FastAPI), React, TypeScript, and cloud infrastructure. At Schultech GmbH, I manage server architecture, CI/CD pipelines, and system observability with Grafana, while building media technology integrations. I also bring deep expertise in the Atlassian ecosystem, having built custom Ansible automation for enterprise Jira and Confluence syncing. As an extroverted engineer who loves working directly with clients, I thrive at the intersection of complex system design, infrastructure, and clear communication.</p>
-                        <aside class="visa-card" aria-label="Work authorization" data-i18n-aria="about.visaLabel">
-                            <h3 class="visa-card__title" data-i18n="about.visaTitle">Work authorization</h3>
-                            <p class="visa-card__text" data-i18n="about.visaText">I hold a valid German work visa and am fully authorized to work in Germany and the EU. No visa sponsorship, relocation paperwork, or additional immigration support is required from the employer.</p>
-                        </aside>
-                    </div>
-                </section>
-                <section class="section skills" id="skills">
-                    <div class="skills-inner container">
-                        <header class="section-header">
-                            <h2 class="skills-title">
-                                <span data-i18n="skills.titlePrefix">Skills &amp;</span>
-                                <span class="accent-color" data-i18n="skills.titleAccent">Tech Stack</span>
-                            </h2>
-                        </header>
-                        <div class="skills-categories">
-                            <div class="skills-column">
-                                <h3 class="skills-category-title" data-i18n="skills.backend">Full-Stack &amp; Architecture</h3>
-                                <ul class="skills-list">
-                                    <li class="skills-item"><i data-lucide="braces"></i><span>Python (FastAPI)</span></li>
-                                    <li class="skills-item"><i data-lucide="atom"></i><span>React</span></li>
-                                    <li class="skills-item"><i data-lucide="file-code"></i><span>TypeScript</span></li>
-                                    <li class="skills-item"><i data-lucide="webhook"></i><span data-i18n="skills.rest">RESTful APIs</span></li>
-                                    <li class="skills-item"><i data-lucide="waypoints"></i><span data-i18n="skills.systemDesign">System Design</span></li>
-                                    <li class="skills-item"><i data-lucide="hexagon"></i><span>Node.js</span></li>
-                                    <li class="skills-item"><i data-lucide="database"></i><span>PostgreSQL</span></li>
-                                    <li class="skills-item"><i data-lucide="layers"></i><span>Prisma</span></li>
-                                    <li class="skills-item"><i data-lucide="key-round"></i><span>SSO / OAuth2</span></li>
-                                    <li class="skills-item"><i data-lucide="shield-check"></i><span data-i18n="skills.enterpriseSecurity">Enterprise Security &amp; 2FA</span></li>
-                                </ul>
-                            </div>
-                            <div class="skills-column">
-                                <h3 class="skills-category-title" data-i18n="skills.devops">DevOps, Infra &amp; Observability</h3>
-                                <ul class="skills-list">
-                                    <li class="skills-item"><i data-lucide="settings-2"></i><span>Ansible (IaC)</span></li>
-                                    <li class="skills-item"><i data-lucide="git-merge"></i><span data-i18n="skills.cicd">CI/CD Pipelines</span></li>
-                                    <li class="skills-item"><i data-lucide="chart-line"></i><span data-i18n="skills.grafana">Grafana (Monitoring / Alerting)</span></li>
-                                    <li class="skills-item"><i data-lucide="container"></i><span>Docker</span></li>
-                                    <li class="skills-item"><i data-lucide="globe"></i><span>Nginx</span></li>
-                                    <li class="skills-item"><i data-lucide="cloud"></i><span>Cloudflare</span></li>
-                                    <li class="skills-item"><i data-lucide="cpu"></i><span>PM2</span></li>
-                                    <li class="skills-item"><i data-lucide="terminal"></i><span data-i18n="skills.linux">Linux / VPS Admin</span></li>
-                                </ul>
-                            </div>
-                            <div class="skills-column">
-                                <h3 class="skills-category-title" data-i18n="skills.atlassian">Enterprise &amp; Atlassian</h3>
-                                <ul class="skills-list">
-                                    <li class="skills-item"><i data-lucide="layout-list"></i><span data-i18n="skills.jiraAdmin">Jira &amp; Confluence Enterprise Administration</span></li>
-                                    <li class="skills-item"><i data-lucide="arrow-left-right"></i><span data-i18n="skills.migration">Prod-to-Dev Migration Tools</span></li>
-                                    <li class="skills-item"><i data-lucide="cog"></i><span data-i18n="skills.automation">Custom Automation</span></li>
-                                </ul>
-                            </div>
-                            <div class="skills-column">
-                                <h3 class="skills-category-title" data-i18n="skills.ai">AI-Native Engineering</h3>
-                                <ul class="skills-list">
-                                    <li class="skills-item"><i data-lucide="sparkles"></i><span>Claude Code</span></li>
-                                    <li class="skills-item"><i data-lucide="mouse-pointer-2"></i><span>Cursor</span></li>
-                                    <li class="skills-item"><i data-lucide="bot"></i><span data-i18n="skills.aiApis">AI API Integrations</span></li>
-                                </ul>
-                            </div>
-                            <div class="skills-column">
-                                <h3 class="skills-category-title" data-i18n="skills.soft">Methodologies &amp; Soft Skills</h3>
-                                <ul class="skills-list">
-                                    <li class="skills-item"><i data-lucide="users"></i><span data-i18n="skills.stakeholders">Stakeholder Management</span></li>
-                                    <li class="skills-item"><i data-lucide="list-checks"></i><span data-i18n="skills.requirements">Requirement Engineering</span></li>
-                                    <li class="skills-item"><i data-lucide="kanban"></i><span>Agile (Scrum / Kanban)</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section class="section portfolio" id="portfolio">
-                    <div class="portfolio-inner container">
-                        <header class="section-header">
-                            <h2 class="portfolio-title">
-                                <span data-i18n="portfolio.titlePrefix">Featured</span>
-                                <span class="accent-color" data-i18n="portfolio.titleAccent">Engineering Projects</span>
-                            </h2>
-                        </header>
-                        <div class="section-body">
-                            <ul class="portfolio-list grid">
-                                <li class="portfolio__item grid-item">
-                                    <article class="portfolio-card card">
-                                        <div class="portfolio-placeholder" aria-hidden="true">
-                                            <div class="portfolio-placeholder__glow"></div>
-                                            <div class="portfolio-placeholder__grid"></div>
-                                            <div class="portfolio-placeholder__badge">
-                                                <span class="material-symbols-outlined portfolio-placeholder__icon">cloud</span>
-                                                <span data-i18n="portfolio.inProgress">Project in progress</span>
-                                            </div>
-                                        </div>
-                                        <div class="portfolio-card__body">
-                                            <time class="portfolio-card__date" datetime="2025" data-i18n="portfolio.cloudManagerDate">In progress</time>
-                                            <h3 class="portfolio-card__title">
-                                                <span class="portfolio-card__title-text" data-i18n="portfolio.cloudManagerTitle">Cloud Manager</span>
-                                            </h3>
-                                            <div class="portfolio-card__description" data-i18n="portfolio.cloudManagerDescription">
-                                                Cloud platform for Schultech to remotely monitor, configure, and operate media technology in schools. It manages configurations and status of Raspberry Pi devices across 100+ schools throughout Germany, reaches sites via NetBird with Cloudflare in front, and uses a cloud proxy between the platform and classroom devices. Selected services were moved from Python to Go, cutting device and service startup from 18 seconds to 11. A visual graphic editor lets teams design and apply AV configurations. Currently in active development.
-                                            </div>
-                                            <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
-                                                <li><i data-lucide="atom"></i><span>React</span></li>
-                                                <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
-                                                <li><i data-lucide="braces"></i><span>Python</span></li>
-                                                <li><i data-lucide="zap"></i><span>FastAPI</span></li>
-                                                <li><i data-lucide="code"></i><span>Go</span></li>
-                                                <li><i data-lucide="container"></i><span>Docker</span></li>
-                                                <li><i data-lucide="radio"></i><span>WebSocket</span></li>
-                                                <li><i data-lucide="cloud"></i><span>Cloud Proxy</span></li>
-                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
-                                                <li><i data-lucide="chart-line"></i><span>Grafana</span></li>
-                                                <li><i data-lucide="waypoints"></i><span>System Design</span></li>
-                                                <li><i data-lucide="webhook"></i><span>REST APIs</span></li>
-                                                <li><i data-lucide="git-merge"></i><span>CI/CD</span></li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/go.svg" alt="Go" title="Go" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </article>
-                                </li>
-                                <li class="portfolio__item grid-item">
-                                    <article class="portfolio-card card">
-                                        <div class="portfolio-placeholder" aria-hidden="true">
-                                            <div class="portfolio-placeholder__glow"></div>
-                                            <div class="portfolio-placeholder__grid"></div>
-                                            <div class="portfolio-placeholder__badge">
-                                                <span class="material-symbols-outlined portfolio-placeholder__icon">home_storage</span>
-                                                <span data-i18n="portfolio.homelabBadge">Private homelab</span>
-                                            </div>
-                                        </div>
-                                        <div class="portfolio-card__body">
-                                            <div class="portfolio-card__meta">
-                                                <time class="portfolio-card__date" datetime="2025" data-i18n="portfolio.homelabDate">2025 – Present</time>
-                                                <span class="portfolio-card__role"><i data-lucide="house-plug"></i><span data-i18n="portfolio.homelabRole">Homelab Architect &amp; Admin</span></span>
-                                            </div>
-                                            <h3 class="portfolio-card__title">
-                                                <span class="portfolio-card__title-text" data-i18n="portfolio.homelabTitle">HomeLab: Family Cloud &amp; Secure Backup Infrastructure</span>
-                                            </h3>
-                                            <div class="portfolio-card__description" data-i18n="portfolio.homelabDescription">
-                                                Engineered a private family cloud setup hosting Immich for automated iPhone media backups. Secured remote access with Netbird and Cloudflare, automated provisioning with Ansible, and used Restic for backups plus Beszel for monitoring. Managed containerized services with Docker and Portainer, focusing on network security, storage efficiency, and zero-trust principles.
-                                            </div>
-                                            <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
-                                                <li><i data-lucide="container"></i><span>Docker</span></li>
-                                                <li><i data-lucide="layout-dashboard"></i><span>Portainer</span></li>
-                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
-                                                <li><i data-lucide="hard-drive"></i><span>Restic</span></li>
-                                                <li><i data-lucide="activity"></i><span>Beszel</span></li>
-                                                <li><i data-lucide="network"></i><span>Netbird</span></li>
-                                                <li><i data-lucide="cloud"></i><span>Cloudflare</span></li>
-                                                <li><i data-lucide="house"></i><span>Self-Hosted</span></li>
-                                                <li><i data-lucide="terminal"></i><span>Linux Admin</span></li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/restic.png" alt="Restic" title="Restic" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/beszel.svg" alt="Beszel" title="Beszel" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/netbird.svg" alt="Netbird" title="Netbird" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/cloudflare.svg" alt="Cloudflare" title="Cloudflare" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </article>
-                                </li>
-                                <li class="portfolio__item grid-item">
-                                    <article class="portfolio-card card">
-                                        <div class="portfolio-placeholder" aria-hidden="true">
-                                            <div class="portfolio-placeholder__glow"></div>
-                                            <div class="portfolio-placeholder__grid"></div>
-                                            <div class="portfolio-placeholder__badge">
-                                                <span class="material-symbols-outlined portfolio-placeholder__icon">payments</span>
-                                                <span data-i18n="portfolio.internalProject">Internal platform</span>
-                                            </div>
-                                        </div>
-                                        <div class="portfolio-card__body">
-                                            <div class="portfolio-card__meta">
-                                                <time class="portfolio-card__date" datetime="2025-09" data-i18n="portfolio.invoicingDate">September 2025</time>
-                                                <span class="portfolio-card__role"><i data-lucide="code"></i><span data-i18n="portfolio.invoicingRole">Full-Stack Engineer</span></span>
-                                            </div>
-                                            <h3 class="portfolio-card__title">
-                                                <span class="portfolio-card__title-text" data-i18n="portfolio.invoicingTitle">Invoicing &amp; Freelance Platform (Polygran)</span>
-                                            </h3>
-                                            <div class="portfolio-card__description" data-i18n="portfolio.invoicingDescription">
-                                                Developed the full-stack architecture for a fintech platform used to manage freelancers, invoice tracking, and affiliate payouts. Implemented strict access control logic, secure API routes, and reliable data validation to handle financial records safely across different user roles.
-                                            </div>
-                                            <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
-                                                <li><i data-lucide="atom"></i><span>React</span></li>
-                                                <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
-                                                <li><i data-lucide="zap"></i><span>FastAPI</span></li>
-                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
-                                                <li><i data-lucide="git-fork"></i><span>System Logic</span></li>
-                                                <li><i data-lucide="banknote"></i><span>Financial Data</span></li>
-                                                <li><i data-lucide="webhook"></i><span>RESTful APIs</span></li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/vite.svg" alt="Vite" title="Vite" width="40" height="40" loading="lazy">
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </article>
-                                </li>
-                                <li class="portfolio__item grid-item">
-                                    <article class="portfolio-card card">
-                                        <a class="portfolio-wrapper"
-                                            id="affiliate-image-modal"
-                                            data-images='[]'
-                                        >
-                                            <img class="portfolio-wrapper-image" src="/public/images/login.avif" alt="Preview" width="400" height="290" loading="lazy" data-i18n-alt="portfolio.previewAlt">
-                                        </a>
-                                        <div class="portfolio-card__body">
-                                            <div class="portfolio-card__meta">
-                                                <time class="portfolio-card__date" datetime="2024.07" data-i18n="portfolio.affiliateDate">January 2025</time>
-                                                <span class="portfolio-card__role"><i data-lucide="pencil-ruler"></i><span data-i18n="portfolio.affiliateRole">Founder &amp; Lead Systems Architect</span></span>
-                                            </div>
-                                            <h3 class="portfolio-card__title">
-                                                <a href="https://partner.jinn-travel.com" class="portfolio-card__title-link" target="_blank" title="Open the website in new tab" data-i18n="portfolio.affiliateTitle" data-i18n-title="portfolio.openSite">B2B Affiliate &amp; Developer Integration Platform (Jinn)</a>
-                                                <span class="icon material-symbols-outlined">
-                                                    open_in_new
-                                                </span>
-                                            </h3>
-                                            <div class="portfolio-card__description" data-i18n="portfolio.affiliateDescription">
-                                                B2B affiliate and developer integration platform for Jinn Limited: secure API key generation, rate limiting, and authentication for programmatic partner integrations. REST endpoints aggregate travel booking metadata and commission logic in real time, with scalable backend architecture and secure data flows.
-                                            </div>
-                                            <ul class="project-tags" aria-label="Tech stack" data-i18n-aria="portfolio.techStack">
-                                                <li><i data-lucide="key-round"></i><span>API Key Auth</span></li>
-                                                <li><i data-lucide="unplug"></i><span>External APIs</span></li>
-                                                <li><i data-lucide="zap"></i><span>FastAPI</span></li>
-                                                <li><i data-lucide="file-code"></i><span>TypeScript</span></li>
-                                                <li><i data-lucide="atom"></i><span>React</span></li>
-                                                <li><i data-lucide="settings-2"></i><span>Ansible</span></li>
-                                                <li><i data-lucide="waypoints"></i><span>System Design</span></li>
-                                                <li><i data-lucide="gauge"></i><span>Rate-Limiting</span></li>
-                                                <li><i data-lucide="git-merge"></i><span>CI/CD</span></li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/PostCSS.svg" alt="Post-CSS" title="Post-CSS" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/shadcn.png" alt="Shadcn" title="Shadcn" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/tailwind_css.svg" alt="Tailwind-CSS" title="Tailwind-CSS" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/redux.svg" alt="Redux" title="Redux" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/vitest.webp" alt="Vitest" title="Vite" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                    <li class="stack__item">
-                                                        <img class="stack__image" src="./public/icons/vite.svg" alt="Vite" title="Vite" weight="40" height="40"
-                                                        loading="lazy">
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </article>
-                                </li>
+                        <figure class="diagram" data-i18n-aria="projects.homelab.diagram">
+                            <figcaption data-i18n="projects.architecture"></figcaption>
+                            <div class="node"><i data-lucide="smartphone"></i><div><b data-i18n="projects.homelab.d.users"></b><span data-i18n="projects.homelab.d.usersSub"></span></div></div><div class="link"><span data-i18n="projects.homelab.d.overlay"></span></div><div class="node node--accent"><i data-lucide="server"></i><div><b data-i18n="projects.homelab.d.host"></b><span data-i18n="projects.homelab.d.hostSub"></span></div></div><div class="split"><div><div class="link"><span data-i18n="projects.homelab.d.nightly"></span></div><div class="node"><i data-lucide="shield-check"></i><div><b data-i18n="projects.homelab.d.remote"></b><span data-i18n="projects.homelab.d.remoteSub"></span></div></div></div><div><div class="link"><span data-i18n="projects.homelab.d.weekly"></span></div><div class="node"><i data-lucide="hard-drive"></i><div><b data-i18n="projects.homelab.d.cold"></b><span data-i18n="projects.homelab.d.coldSub"></span></div></div></div></div><div class="link"><span data-i18n="projects.homelab.d.drill"></span></div><div class="node"><i data-lucide="bell"></i><div><b data-i18n="projects.homelab.d.check"></b><span data-i18n="projects.homelab.d.checkSub"></span></div></div>
+                        </figure>
+                    </article>
+                    <article class="project" id="project-cloud-manager">
+                        <div class="project__text">
+                            <p class="project__meta" data-i18n="projects.cloud.meta"></p>
+                            <h3 class="project__title" data-i18n="projects.cloud.title"></h3>
+                            <p class="project__lead" data-i18n="projects.cloud.lead"></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="projects.cloud.b1"></li>
+                                <li data-i18n-html="projects.cloud.b2"></li>
+                                <li data-i18n-html="projects.cloud.b3"></li>
+                                <li data-i18n-html="projects.cloud.b4"></li>
                             </ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Docker</li><li>GitHub Actions</li><li>Cloudflare</li><li>NetBird</li><li>Grafana</li><li>PostgreSQL</li></ul>
                         </div>
+                        <figure class="diagram" data-i18n-aria="projects.cloud.diagram">
+                            <figcaption data-i18n="projects.architecture"></figcaption>
+                            <div class="node"><i data-lucide="users"></i><div><b data-i18n="projects.cloud.d.ops"></b><span data-i18n="projects.cloud.d.opsSub"></span></div></div><div class="link"><span data-i18n="projects.cloud.d.edge"></span></div><div class="node node--accent"><i data-lucide="cloud"></i><div><b data-i18n="projects.cloud.d.core"></b><span data-i18n="projects.cloud.d.coreSub"></span></div></div><div class="link"><span data-i18n="projects.cloud.d.net"></span></div><div class="split"><div class="node"><i data-lucide="cpu"></i><div><b data-i18n="projects.cloud.d.pi"></b><span data-i18n="projects.cloud.d.piSub"></span></div></div><div class="node"><i data-lucide="activity"></i><div><b data-i18n="projects.cloud.d.obs"></b><span data-i18n="projects.cloud.d.obsSub"></span></div></div></div>
+                        </figure>
+                    </article>
+                    <article class="project" id="project-atlassian">
+                        <div class="project__text">
+                            <p class="project__meta" data-i18n="projects.atlassian.meta"></p>
+                            <h3 class="project__title" data-i18n="projects.atlassian.title"></h3>
+                            <p class="project__lead" data-i18n="projects.atlassian.lead"></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="projects.atlassian.b1"></li>
+                                <li data-i18n-html="projects.atlassian.b2"></li>
+                                <li data-i18n-html="projects.atlassian.b3"></li>
+                            </ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Jira</li><li>Confluence</li><li>PostgreSQL</li><li>Linux</li></ul>
+                        </div>
+                        <figure class="diagram" data-i18n-aria="projects.atlassian.diagram">
+                            <figcaption data-i18n="projects.architecture"></figcaption>
+                            <div class="node"><i data-lucide="database"></i><div><b data-i18n="projects.atlassian.d.prod"></b><span data-i18n="projects.atlassian.d.prodSub"></span></div></div><div class="link"><span data-i18n="projects.atlassian.d.l1"></span></div><div class="node node--accent"><i data-lucide="terminal"></i><div><b data-i18n="projects.atlassian.d.ans"></b><span data-i18n="projects.atlassian.d.ansSub"></span></div></div><div class="link"><span data-i18n="projects.atlassian.d.l2"></span></div><div class="split"><div class="node"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.int"></b><span data-i18n="projects.atlassian.d.intSub"></span></div></div><div class="node"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.dev"></b><span data-i18n="projects.atlassian.d.devSub"></span></div></div></div>
+                        </figure>
+                    </article>
+                </div>
+                <h3 class="more__title" data-i18n="projects.more"></h3>
+                <div class="more">
+                    <article class="mini mini--shot">
+                        <button type="button" class="mini__shot portfolio-wrapper" data-i18n-aria="projects.affiliate.gallery"><img src="./public/images/login.avif" width="640" height="400" loading="lazy" data-i18n-alt="projects.affiliate.gallery"></button>
+                        <div class="mini__text">
+                            <p class="project__meta" data-i18n="projects.affiliate.meta"></p>
+                            <h4 data-i18n="projects.affiliate.title"></h4>
+                            <p data-i18n="projects.affiliate.lead"></p>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>API design</li><li>Rate limiting</li><li>CI/CD</li><li>PostgreSQL</li></ul>
+                            <a class="text-link" href="https://partner.jinn-travel.com" target="_blank" rel="noopener"><span data-i18n="projects.openSite"></span><i data-lucide="arrow-up-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="mini">
+                        <p class="project__meta" data-i18n="projects.invoicing.meta"></p>
+                        <h4 data-i18n="projects.invoicing.title"></h4>
+                        <p data-i18n="projects.invoicing.lead"></p>
+                        <ul class="tags" data-i18n-aria="projects.techStack"><li>REST APIs</li><li>RBAC</li></ul>
+                    </article>
+                </div>
+            </section>
+            <section class="section container" id="skills">
+                <header class="section__head"><p class="eyebrow" data-i18n="skills.eyebrow"></p><h2 data-i18n="skills.title"></h2></header>
+                <ul class="skills">
+                    <li class="skill">
+                        <h3><i data-lucide="shield-check"></i><span data-i18n="skills.access"></span></h3>
+                        <p data-i18n="skills.accessText"></p>
+                        <ul class="tags"><li>Cloudflare</li><li>NetBird</li><li>SSO / OAuth2</li><li>2FA</li><li>RBAC</li></ul>
+                    </li>
+                    <li class="skill">
+                        <h3><i data-lucide="server"></i><span data-i18n="skills.infra"></span></h3>
+                        <p data-i18n="skills.infraText"></p>
+                        <ul class="tags"><li>Linux</li><li>Ansible</li><li>Docker</li><li>Nginx</li></ul>
+                    </li>
+                    <li class="skill">
+                        <h3><i data-lucide="git-merge"></i><span data-i18n="skills.delivery"></span></h3>
+                        <p data-i18n="skills.deliveryText"></p>
+                        <ul class="tags"><li>GitHub Actions</li><li>CI/CD</li><li>Git</li></ul>
+                    </li>
+                    <li class="skill">
+                        <h3><i data-lucide="layers"></i><span data-i18n="skills.services"></span></h3>
+                        <p data-i18n="skills.servicesText"></p>
+                        <ul class="tags"><li>REST APIs</li><li>PostgreSQL</li><li data-i18n="skills.integrations"></li></ul>
+                    </li>
+                    <li class="skill">
+                        <h3><i data-lucide="activity"></i><span data-i18n="skills.observability"></span></h3>
+                        <p data-i18n="skills.observabilityText"></p>
+                        <ul class="tags"><li>Grafana</li><li>Healthchecks</li><li>Beszel</li></ul>
+                    </li>
+                    <li class="skill">
+                        <h3><i data-lucide="database"></i><span data-i18n="skills.recovery"></span></h3>
+                        <p data-i18n="skills.recoveryText"></p>
+                        <ul class="tags"><li>Restic</li><li data-i18n="skills.appendOnly"></li><li>RTO / RPO</li></ul>
+                    </li>
+                </ul>
+                <dl class="also">
+                    <div><dt data-i18n="skills.platformsLabel"></dt><dd data-i18n="skills.platforms"></dd></div>
+                    <div><dt data-i18n="skills.codeLabel"></dt><dd data-i18n="skills.code"></dd></div>
+                </dl>
+            </section>
+            <section class="section container" id="experience">
+                <header class="section__head"><p class="eyebrow" data-i18n="experience.eyebrow"></p><h2 data-i18n="experience.title"></h2></header>
+                <ol class="jobs">
+                    <li class="job">
+                        <div class="job__when"><time datetime="2026-05" data-i18n="experience.schultechDate"></time></div>
+                        <div class="job__body">
+                            <h3 data-i18n="experience.schultechRole"></h3>
+                            <p class="job__company"><a href="https://schultech.de/" target="_blank" rel="noopener">Schultech GmbH<i data-lucide="arrow-up-right"></i></a></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="experience.schultech1"></li>
+                                <li data-i18n-html="experience.schultech2"></li>
+                                <li data-i18n-html="experience.schultech3"></li>
+                                <li data-i18n-html="experience.schultech4"></li>
+                                <li data-i18n-html="experience.schultech5"></li>
+                            </ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>GitHub Actions</li><li>Docker</li><li>Grafana</li><li>Cloudflare</li><li>NetBird</li><li>PostgreSQL</li></ul>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="job__when"><time datetime="2025-06" data-i18n="experience.polygranDate"></time></div>
+                        <div class="job__body">
+                            <h3 data-i18n="experience.polygranRole"></h3>
+                            <p class="job__company"><a href="https://www.polygran.de/" target="_blank" rel="noopener">Polygran GmbH<i data-lucide="arrow-up-right"></i></a></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="experience.polygran1"></li>
+                                <li data-i18n-html="experience.polygran2"></li>
+                                <li data-i18n-html="experience.polygran3"></li>
+                            </ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Jira</li><li>Confluence</li><li>Linux</li><li>PostgreSQL</li></ul>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="job__when"><time datetime="2024-07" data-i18n="experience.jinnDate"></time></div>
+                        <div class="job__body">
+                            <h3 data-i18n="experience.jinnRole"></h3>
+                            <p class="job__company"><a href="https://partner.jinn-travel.com" target="_blank" rel="noopener">Jinn Limited LLC<i data-lucide="arrow-up-right"></i></a></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="experience.jinn1"></li>
+                                <li data-i18n-html="experience.jinn2"></li>
+                                <li data-i18n-html="experience.jinn3"></li>
+                            </ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Linux</li><li>Nginx</li><li>GitHub Actions</li><li>DNS</li></ul>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="job__when"><time datetime="2024-04" data-i18n="experience.tuiDate"></time></div>
+                        <div class="job__body">
+                            <h3 data-i18n="experience.tuiRole"></h3>
+                            <p class="job__company">TUI Group Schweiz</p>
+                            <ul class="bullets">
+                                <li data-i18n-html="experience.tui1"></li>
+                            </ul>
+                            
+                        </div>
+                    </li>
+                    <li class="job">
+                        <div class="job__when"><time datetime="2019-09" data-i18n="experience.wemakeDate"></time></div>
+                        <div class="job__body">
+                            <h3 data-i18n="experience.wemakeRole"></h3>
+                            <p class="job__company"><a href="https://wemakefab.ru" target="_blank" rel="noopener">WEMAKEFAB<i data-lucide="arrow-up-right"></i></a></p>
+                            <ul class="bullets">
+                                <li data-i18n-html="experience.wemake1"></li>
+                            </ul>
+                            
+                        </div>
+                    </li>
+                </ol>
+            </section>
+            <section class="section container" id="about">
+                <header class="section__head"><p class="eyebrow" data-i18n="about.eyebrow"></p><h2 data-i18n="about.title"></h2></header>
+                <div class="about">
+                    <div class="about__text">
+                        <p data-i18n="about.p1"></p>
+                        <p data-i18n="about.p2"></p>
+                        <p data-i18n="about.p3"></p>
                     </div>
-                </section>
-                <section class="section work-experience" id="experience">
-                    <div class="section__inner container">
-                        <header class="section__header">
-                            <h2 class="experience-title">
-                                <span data-i18n="experience.titlePrefix">Work</span>
-                                <span class="accent-color" data-i18n="experience.titleAccent">Experience</span>
-                            </h2>
-                        </header>
-                        <div class="section__body">
-                            <div class="experience">
-                                <ul class="experience__list grid">
-                                    <li class="experience__item grid-item">
-                                        <article class="experience-card card card--hoverable">
-                                            <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.schultechRole">
-                                                    Software &amp; DevOps Engineer
-                                                </h3>
-                                                <time class="experience-card__date" datetime="2026-05" data-i18n="experience.schultechDate">May 2026 – Present</time>
-                                            </header>
-                                            <div class="experience-card__title">
-                                                <a href="https://schultech.de/"
-                                                    class="experience-card__title-link"
-                                                    target="_blank"
-                                                    title="Open the website in new tab"
-                                                    data-i18n-title="portfolio.openSite"
-                                                >
-                                                    <b>Schultech GmbH</b>
-                                                </a>
-                                                <span class="icon material-symbols-outlined">open_in_new</span>
-                                            </div>
-                                            <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.schultech1"><strong>DevOps &amp; Infrastructure:</strong> Built and maintained server infrastructure from scratch with <strong>Ansible</strong>; shipped zero-downtime releases with <strong>GitHub Actions</strong>, Bash, and <strong>Docker</strong>.</li>
-                                                <li data-i18n-html="experience.schultech2"><strong>Observability:</strong> Configured <strong>Grafana</strong> monitoring and alerting for host health, container metrics, and application latency across <strong>100+ school sites</strong>.</li>
-                                                <li data-i18n-html="experience.schultech3"><strong>Cloud Manager &amp; Security:</strong> Run Cloud Manager for <strong>100+ schools</strong> in Germany — Raspberry Pi configurations and device status via <strong>NetBird</strong>, with <strong>Cloudflare</strong>, enterprise <strong>SSO (OAuth2)</strong>, <strong>2FA</strong>, and RBAC in front.</li>
-                                                <li data-i18n-html="experience.schultech4"><strong>Architecture &amp; Performance:</strong> Migrated selected services from <strong>Python</strong> to <strong>Go</strong>, cutting device and service startup from <strong>18 seconds to 11</strong>; connected on-site hardware through REST APIs (<strong>Python</strong>, <strong>PostgreSQL</strong>).</li>
-                                                <li data-i18n-html="experience.schultech5"><strong>Frontend &amp; UX:</strong> Built the day-to-day operations interfaces with <strong>React</strong> and <strong>TypeScript</strong>.</li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/go.svg" alt="Go" title="Go" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/cloudflare.svg" alt="Cloudflare" title="Cloudflare" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/netbird.svg" alt="NetBird" title="NetBird" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy"></li>
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    </li>
-                                    <li class="experience__item grid-item">
-                                        <article class="experience-card card card--hoverable">
-                                            <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.polygranRole">
-                                                    Atlassian Solutions Engineer &amp; Software Developer
-                                                </h3>
-                                                <time class="experience-card__date" datetime="2025-06" data-i18n="experience.polygranDate">June 2025 – April 2026</time>
-                                            </header>
-                                            <div class="experience-card__title">
-                                                <a href="https://www.polygran.de/"
-                                                    class="experience-card__title-link"
-                                                    target="_blank"
-                                                    title="Open the website in new tab"
-                                                    data-i18n-title="portfolio.openSite"
-                                                >
-                                                    <b>Polygran GmbH</b>
-                                                </a>
-                                                <span class="icon material-symbols-outlined">open_in_new</span>
-                                            </div>
-                                            <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.polygran1"><strong>Infra Automation:</strong> Cut enterprise Jira and Confluence sync from 40 minutes to 5 across production, integration, and development, and removed a single point of failure (87%, <strong>Ansible</strong>).</li>
-                                                <li data-i18n-html="experience.polygran2"><strong>Software Development:</strong> Built a multi-tenant banking dashboard for invoicing, financial analytics, and user activity (<strong>React</strong>, <strong>TypeScript</strong>, <strong>FastAPI</strong>); also the SIB dashboard for operational KPIs (<strong>FastAPI</strong>, <strong>PostgreSQL</strong>).</li>
-                                                <li data-i18n-html="experience.polygran3"><strong>Enterprise Consulting:</strong> Designed workflows, permissions, and API integrations with stakeholders (<strong>Jira</strong>, <strong>Confluence</strong>, <strong>Bitbucket</strong>, ScriptRunner).</li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/jira.svg" alt="Jira" title="Jira" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/confluence.svg" alt="Confluence" title="Confluence" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/python.png" alt="Python" title="Python" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy"></li>
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    </li>
-                                    <li class="experience__item grid-item">
-                                        <article class="experience-card card card--hoverable">
-                                            <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.jinnRole">
-                                                    Founder &amp; Lead Systems Architect
-                                                </h3>
-                                                <time class="experience-card__date" datetime="2024-07" data-i18n="experience.jinnDate">July 2024 – April 2026</time>
-                                            </header>
-                                            <div class="experience-card__title">
-                                                <a href="https://partner.jinn-travel.com"
-                                                    class="experience-card__title-link"
-                                                    target="_blank"
-                                                    title="Open the website in new tab"
-                                                    data-i18n-title="portfolio.openSite"
-                                                >
-                                                    <b>Jinn Limited LLC</b>
-                                                </a>
-                                                <span class="icon material-symbols-outlined">open_in_new</span>
-                                            </div>
-                                            <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.jinn1"><strong>Platform:</strong> Built the travel platform and took production from an empty server to automated releases (<strong>TypeScript</strong>, <strong>Nginx</strong>, PM2, DNS).</li>
-                                                <li data-i18n-html="experience.jinn2"><strong>Integrations:</strong> Designed custom REST connections from the B2B affiliate platform to external travel systems (API keys, rate limits, Prisma, Graphile Worker).</li>
-                                                <li data-i18n-html="experience.jinn3"><strong>Delivery:</strong> Automated build and deployment with <strong>GitHub Actions</strong> and set the boundaries other engineers use to maintain the code.</li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/nginx.svg" alt="Nginx" title="Nginx" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/docker.svg" alt="Docker" title="Docker" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/ansible.svg" alt="Ansible" title="Ansible" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/git.svg" alt="Git" title="Git" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/linux.svg" alt="Linux" title="Linux" width="40" height="40" loading="lazy"></li>
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    </li>
-                                    <li class="experience__item grid-item">
-                                        <article class="experience-card card card--hoverable">
-                                            <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.tuiRole">
-                                                    Head of Department
-                                                </h3>
-                                                <time class="experience-card__date" datetime="2024-04" data-i18n="experience.tuiDate">April 2024 – August 2024</time>
-                                            </header>
-                                            <div class="experience-card__title">
-                                                <span class="experience-card__title-link">
-                                                    <b>TUI Group Schweiz</b>
-                                                </span>
-                                            </div>
-                                            <ul class="experience-highlights">
-                                                <li data-i18n="experience.tui1">Led departmental processes for a TUI Group operation: KPI analysis, workflows between teams, and day-to-day targets with neighbouring teams.</li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/jira.svg" alt="Jira" title="Jira" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/confluence.svg" alt="Confluence" title="Confluence" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/scrum.svg" alt="Scrum" title="Scrum" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/kanban.svg" alt="Kanban" title="Kanban" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/miro.svg" alt="Miro" title="Miro" width="40" height="40" loading="lazy"></li>
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    </li>
-                                    <li class="experience__item grid-item">
-                                        <article class="experience-card card card--hoverable">
-                                            <header class="experience-header">
-                                                <h3 class="experience-card__position" data-i18n="experience.wemakeRole">
-                                                    Frontend Developer
-                                                </h3>
-                                                <time class="experience-card__date" datetime="2019-09" data-i18n="experience.wemakeDate">September 2019 – April 2023</time>
-                                            </header>
-                                            <div class="experience-card__title">
-                                                <a href="https://wemakefab.ru"
-                                                    class="experience-card__title-link"
-                                                    target="_blank"
-                                                    title="Open the website in new tab"
-                                                    data-i18n-title="portfolio.openSite"
-                                                >
-                                                    <b>WEMAKEFAB</b>
-                                                </a>
-                                                <span class="icon material-symbols-outlined">open_in_new</span>
-                                            </div>
-                                            <ul class="experience-highlights">
-                                                <li data-i18n-html="experience.wemake1">Built responsive web applications, including a reusable UI library that shortened feature delivery by about 30% (<strong>React</strong>, <strong>TypeScript</strong>).</li>
-                                            </ul>
-                                            <div class="stack">
-                                                <ul class="stack__list flow">
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/React.svg" alt="React" title="React" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/typescript.png" alt="TypeScript" title="TypeScript" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/js.svg" alt="JavaScript" title="JavaScript" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/html5.svg" alt="HTML5" title="HTML5" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/css.svg" alt="CSS" title="CSS" width="40" height="40" loading="lazy"></li>
-                                                    <li class="stack__item"><img class="stack__image" src="./public/icons/figma.webp" alt="Figma" title="Figma" width="40" height="40" loading="lazy"></li>
-                                                </ul>
-                                            </div>
-                                        </article>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+                    <dl class="facts">
+                        <div><dt data-i18n="about.focusLabel"></dt><dd data-i18n="about.focus"></dd></div>
+                        <div><dt data-i18n="about.locationLabel"></dt><dd data-i18n="about.location"></dd></div>
+                    </dl>
+                </div>
+            </section>
+            <section class="section container" id="contact">
+                <div class="contact">
+                    <div>
+                        <h2 data-i18n="contact.title"></h2>
+                        <p data-i18n="contact.text"></p>
                     </div>
-                </section>
-            </div>
-            <div class="pop_up hiden">
-                <div class="pop_up_container">
-                    <div class="pop_up_body">
-                        <p data-i18n="form.intro">Let's talk about infrastructure, product, or a role where systems and stakeholders meet.</p>
-                        <form class="form grid-container" id="form" action="/api/send" method="POST">
-                            <div class="textbox item1">
-                                <label for="fname" data-i18n="form.firstName">First name:</label>
-                                <input class="input" id="fname" type="text" name="fname" placeholder="First name" autocomplete="given-name" enterkeyhint="go" required data-i18n-placeholder="form.firstNamePlaceholder">
-                                <span class="asterix">*</span>
-                            </div>
-                            <div class="textbox item2">
-                                <label for="lname" data-i18n="form.lastName">Last name:</label>
-                                <input class="input" id="lname" type="text" name="lname" placeholder="Last name" autocomplete="family-name" required data-i18n-placeholder="form.lastNamePlaceholder">
-                                <span class="asterix">*</span>
-                            </div>
-                            <div class="textbox item3">
-                                <label for="email" data-i18n="form.email">Email:</label>
-                                <input class="input" id="email" type="email" name="email" placeholder="Email address" autocomplete="email" required data-i18n-placeholder="form.emailPlaceholder">
-                                <span class="asterix">*</span>
-                            </div>
-                            <div style="display:none;">
-                              <input type="text" name="email_confirm" id="email_confirm">
-                            </div>
-                            <div class="textbox item4">
-                                <label for="phone" data-i18n="form.phone">Phone number:</label>
-                                <input class="input" id="phone" type="tel" name="phone" placeholder="Phone number" autocomplete="tel" data-i18n-placeholder="form.phonePlaceholder">
-                            </div>
-                            <div class="textbox item5">
-                                <label for="description" data-i18n="form.description">Description</label>
-                                <textarea class="textarea" name="description" id="description" placeholder="Description" required data-i18n-placeholder="form.descriptionPlaceholder"></textarea>
-                                <span class="asterix">*</span>
-                            </div>
-                            <altcha-widget
-                                class="altcha-widget item-altcha"
-                                challenge="/api/altcha"
-                                auto="onsubmit"
-                            ></altcha-widget>
-                            <button type="submit" class="submit button item6" data-i18n="form.send">Send message</button>
-                        </form>
-                        <div class="pop_up_close" role="button" tabindex="0" data-i18n-aria="form.close" aria-label="Close">
-                            <span class="material-symbols-outlined" id="pop_up_close" aria-hidden="true">close</span>
-                        </div>
+                    <div class="contact__actions">
+                        <button type="button" class="btn btn--primary js-open-popup"><i data-lucide="send"></i><span data-i18n="contact.write"></span></button>
+                        <a class="btn btn--ghost" href="mailto:amalyuldashev@gmail.com" id="email-footer"><i data-lucide="mail"></i><span data-i18n="contact.email"></span></a>
                     </div>
                 </div>
-            </div>
-            <footer class="footer container" id="contact">
-                <div class="footer__inner card card--hoverable">
-                    <div class="footer-left">
-                        <h3 class="footer-title" data-i18n="footer.contact">Contact</h3>
-                        <div class="date" data-i18n="footer.hours">From 10am to 4pm</div>
-                    </div>
-                    <div class="footer-right">
-                        <ul class="social-list flow">
-                            <li class="social__item">
-                                <a href="https://github.com/crow-arrow" class="social__link" target="_blank" title="Github" id="github">
-                                    <svg class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.0124 0C6.71094 0 0 6.76041 0 15.124C0 21.8094 4.29993 27.4685 10.2651 29.4714C11.0109 29.622 11.284 29.146 11.284 28.7456C11.284 28.395 11.2595 27.1931 11.2595 25.9409C7.08337 26.8425 6.21374 24.138 6.21374 24.138C5.54261 22.3853 4.54822 21.9348 4.54822 21.9348C3.18139 21.0083 4.64778 21.0083 4.64778 21.0083C6.16396 21.1085 6.95953 22.5607 6.95953 22.5607C8.30148 24.8642 10.4639 24.2133 11.3338 23.8126C11.458 22.836 11.8559 22.16 12.2784 21.7845C8.94771 21.4339 5.44336 20.1319 5.44336 14.3225C5.44336 12.6699 6.0395 11.3178 6.98412 10.2663C6.83508 9.89079 6.31299 8.33804 7.13346 6.25983C7.13346 6.25983 8.40104 5.85912 11.2592 7.81227C12.4828 7.48121 13.7448 7.3128 15.0124 7.31138C16.28 7.31138 17.5721 7.48685 18.7654 7.81227C21.6238 5.85912 22.8914 6.25983 22.8914 6.25983C23.7118 8.33804 23.1894 9.89079 23.0404 10.2663C24.0099 11.3178 24.5815 12.6699 24.5815 14.3225C24.5815 20.1319 21.0771 21.4087 17.7215 21.7845C18.2685 22.2602 18.7405 23.1615 18.7405 24.5888C18.7405 26.617 18.7159 28.2447 18.7159 28.7453C18.7159 29.146 18.9894 29.622 19.7349 29.4717C25.7 27.4682 29.9999 21.8094 29.9999 15.124C30.0245 6.76041 23.289 0 15.0124 0Z" fill="currentColor"/>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://www.linkedin.com/in/amalyuldashev/" class="social__link" target="_blank" title="LinkedIn" id="linkedin">
-                                    <svg class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_17_68)">
-                                        <path d="M27.7793 0H2.21484C0.990234 0 0 0.966797 0 2.16211V27.832C0 29.0273 0.990234 30 2.21484 30H27.7793C29.0039 30 30 29.0273 30 27.8379V2.16211C30 0.966797 29.0039 0 27.7793 0ZM8.90039 25.5645H4.44727V11.2441H8.90039V25.5645ZM6.67383 9.29297C5.24414 9.29297 4.08984 8.13867 4.08984 6.71484C4.08984 5.29102 5.24414 4.13672 6.67383 4.13672C8.09766 4.13672 9.25195 5.29102 9.25195 6.71484C9.25195 8.13281 8.09766 9.29297 6.67383 9.29297ZM25.5645 25.5645H21.1172V18.6035C21.1172 16.9453 21.0879 14.8066 18.8027 14.8066C16.4883 14.8066 16.1367 16.6172 16.1367 18.4863V25.5645H11.6953V11.2441H15.9609V13.2012H16.0195C16.6113 12.0762 18.0645 10.8867 20.2266 10.8867C24.7324 10.8867 25.5645 13.8516 25.5645 17.707V25.5645V25.5645Z" fill="currentColor"/>
-                                        </g>
-                                        <defs>
-                                        <clipPath id="clip0_17_68">
-                                        <rect width="30" height="30" fill="currentColor"/>
-                                        </clipPath>
-                                        </defs>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://api.whatsapp.com/send/?phone=491786871737" class="social__link" target="_blank" title="WhatsApp" id="whatsapp">
-                                    <svg class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M0 29.9999L2.10875 22.2962C0.807498 20.0412 0.12375 17.485 0.125 14.8637C0.12875 6.66873 6.79749 0 14.9912 0C18.9675 0.00125 22.7 1.55 25.5074 4.35999C28.3137 7.16998 29.8587 10.905 29.8574 14.8775C29.8537 23.0737 23.1849 29.7424 14.9912 29.7424C12.5037 29.7412 10.0525 29.1174 7.88123 27.9324L0 29.9999ZM8.24623 25.2412C10.3412 26.4849 12.3412 27.2299 14.9862 27.2312C21.7962 27.2312 27.3437 21.6887 27.3474 14.875C27.3499 8.04748 21.8287 2.51249 14.9962 2.50999C8.18123 2.50999 2.63749 8.05248 2.63499 14.865C2.63374 17.6462 3.44874 19.7287 4.81749 21.9075L3.56874 26.4674L8.24623 25.2412ZM22.48 18.4112C22.3875 18.2562 22.14 18.1637 21.7675 17.9775C21.3962 17.7912 19.57 16.8925 19.2287 16.7687C18.8887 16.645 18.6412 16.5825 18.3925 16.955C18.145 17.3262 17.4325 18.1637 17.2162 18.4112C17 18.6587 16.7825 18.69 16.4112 18.5037C16.04 18.3175 14.8425 17.9262 13.4237 16.66C12.32 15.675 11.5737 14.4587 11.3575 14.0862C11.1412 13.715 11.335 13.5137 11.52 13.3287C11.6875 13.1625 11.8912 12.895 12.0775 12.6775C12.2662 12.4625 12.3275 12.3075 12.4525 12.0587C12.5762 11.8112 12.515 11.5937 12.4212 11.4075C12.3275 11.2225 11.585 9.39373 11.2762 8.64998C10.9737 7.92623 10.6675 8.02373 10.44 8.01248L9.72748 7.99998C9.47998 7.99998 9.07748 8.09248 8.73748 8.46498C8.39748 8.83748 7.43748 9.73498 7.43748 11.5637C7.43748 13.3925 8.76873 15.1587 8.95373 15.4062C9.13998 15.6537 11.5725 19.4062 15.2987 21.015C16.185 21.3975 16.8775 21.6262 17.4162 21.7975C18.3062 22.08 19.1162 22.04 19.7562 21.945C20.47 21.8387 21.9537 21.0462 22.2637 20.1787C22.5737 19.31 22.5737 18.5662 22.48 18.4112Z" fill="currentColor"/>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="https://t.me/wimpell" class="social__link" target="_blank" title="Telegram" id="telegram">
-                                    <svg class="s-icon" fill="currentColor" width="30px" height="30px" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li class="social__item">
-                                <a href="mailto:amalyuldashev@gmail.com" class="social__link" target="_blank" title="Email" id="email-footer">
-                                    <svg class="s-icon" width="30" height="25" viewBox="0 0 33 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M1.24983 4.73538C0.75 6.45758 0.75 8.83345 0.75 12.5C0.75 17.708 0.75 20.3119 2.18237 22.1374C2.64497 22.7269 3.2049 23.2454 3.84161 23.6737C5.8131 25 8.6254 25 14.25 25H17.25C22.8746 25 25.6869 25 27.6584 23.6737C28.2951 23.2454 28.855 22.7269 29.3176 22.1374C30.75 20.3119 30.75 17.708 30.75 12.5C30.75 8.82123 30.75 6.44176 30.2452 4.71818L27.091 7.6387C24.6426 9.90575 22.7239 11.6824 21.0255 12.8822C19.2871 14.1103 17.648 14.8319 15.7498 14.8319C13.8516 14.8319 12.2125 14.1103 10.4741 12.8822C8.77573 11.6824 6.85697 9.90574 4.40856 7.63867L1.47578 4.92313L1.24983 4.73538Z" fill="currentColor"/>
-                                        <path d="M2.25 2.77778L2.41327 2.90287L3.02381 3.41021L5.93869 6.10918C8.46118 8.44481 10.2747 10.1209 11.8389 11.2259C13.3772 12.3126 14.5414 12.7485 15.7498 12.7485C16.9582 12.7485 18.1224 12.3126 19.6607 11.2259C21.2249 10.1209 23.0384 8.44481 25.5609 6.10918L29.0228 2.90375L29.2112 2.73026C28.7486 2.14072 28.2951 1.7546 27.6584 1.32627C25.6869 0 22.8746 0 17.25 0H14.25C8.6254 0 5.8131 0 3.84161 1.32627C3.2049 1.7546 2.7126 2.18823 2.25 2.77778Z" fill="currentColor"/>
-                                    </svg>
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="copyright">© Amal Yuldashev <span id="current-year">2026</span></div>
-                    </div>
-                </div>
-            </footer>
+            </section>
         </main>
-        <script type="module" src="./src/js/i18n.js"></script>
+        <footer class="footer container">
+            <p>© <span id="current-year">2026</span> Amal Yuldashev</p>
+            <ul class="social">
+                <li><a href="https://github.com/crow-arrow" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub" id="github"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.0124 0C6.71094 0 0 6.76041 0 15.124C0 21.8094 4.29993 27.4685 10.2651 29.4714C11.0109 29.622 11.284 29.146 11.284 28.7456C11.284 28.395 11.2595 27.1931 11.2595 25.9409C7.08337 26.8425 6.21374 24.138 6.21374 24.138C5.54261 22.3853 4.54822 21.9348 4.54822 21.9348C3.18139 21.0083 4.64778 21.0083 4.64778 21.0083C6.16396 21.1085 6.95953 22.5607 6.95953 22.5607C8.30148 24.8642 10.4639 24.2133 11.3338 23.8126C11.458 22.836 11.8559 22.16 12.2784 21.7845C8.94771 21.4339 5.44336 20.1319 5.44336 14.3225C5.44336 12.6699 6.0395 11.3178 6.98412 10.2663C6.83508 9.89079 6.31299 8.33804 7.13346 6.25983C7.13346 6.25983 8.40104 5.85912 11.2592 7.81227C12.4828 7.48121 13.7448 7.3128 15.0124 7.31138C16.28 7.31138 17.5721 7.48685 18.7654 7.81227C21.6238 5.85912 22.8914 6.25983 22.8914 6.25983C23.7118 8.33804 23.1894 9.89079 23.0404 10.2663C24.0099 11.3178 24.5815 12.6699 24.5815 14.3225C24.5815 20.1319 21.0771 21.4087 17.7215 21.7845C18.2685 22.2602 18.7405 23.1615 18.7405 24.5888C18.7405 26.617 18.7159 28.2447 18.7159 28.7453C18.7159 29.146 18.9894 29.622 19.7349 29.4717C25.7 27.4682 29.9999 21.8094 29.9999 15.124C30.0245 6.76041 23.289 0 15.0124 0Z" fill="currentColor"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/amalyuldashev/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" id="linkedin"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_17_68)"><path d="M27.7793 0H2.21484C0.990234 0 0 0.966797 0 2.16211V27.832C0 29.0273 0.990234 30 2.21484 30H27.7793C29.0039 30 30 29.0273 30 27.8379V2.16211C30 0.966797 29.0039 0 27.7793 0ZM8.90039 25.5645H4.44727V11.2441H8.90039V25.5645ZM6.67383 9.29297C5.24414 9.29297 4.08984 8.13867 4.08984 6.71484C4.08984 5.29102 5.24414 4.13672 6.67383 4.13672C8.09766 4.13672 9.25195 5.29102 9.25195 6.71484C9.25195 8.13281 8.09766 9.29297 6.67383 9.29297ZM25.5645 25.5645H21.1172V18.6035C21.1172 16.9453 21.0879 14.8066 18.8027 14.8066C16.4883 14.8066 16.1367 16.6172 16.1367 18.4863V25.5645H11.6953V11.2441H15.9609V13.2012H16.0195C16.6113 12.0762 18.0645 10.8867 20.2266 10.8867C24.7324 10.8867 25.5645 13.8516 25.5645 17.707V25.5645V25.5645Z" fill="currentColor"/></g><defs><clipPath id="clip0_17_68"><rect width="30" height="30" fill="currentColor"/></clipPath></defs></svg></a></li>
+                <li><a href="https://api.whatsapp.com/send/?phone=491786871737" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" id="whatsapp"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 29.9999L2.10875 22.2962C0.807498 20.0412 0.12375 17.485 0.125 14.8637C0.12875 6.66873 6.79749 0 14.9912 0C18.9675 0.00125 22.7 1.55 25.5074 4.35999C28.3137 7.16998 29.8587 10.905 29.8574 14.8775C29.8537 23.0737 23.1849 29.7424 14.9912 29.7424C12.5037 29.7412 10.0525 29.1174 7.88123 27.9324L0 29.9999ZM8.24623 25.2412C10.3412 26.4849 12.3412 27.2299 14.9862 27.2312C21.7962 27.2312 27.3437 21.6887 27.3474 14.875C27.3499 8.04748 21.8287 2.51249 14.9962 2.50999C8.18123 2.50999 2.63749 8.05248 2.63499 14.865C2.63374 17.6462 3.44874 19.7287 4.81749 21.9075L3.56874 26.4674L8.24623 25.2412ZM22.48 18.4112C22.3875 18.2562 22.14 18.1637 21.7675 17.9775C21.3962 17.7912 19.57 16.8925 19.2287 16.7687C18.8887 16.645 18.6412 16.5825 18.3925 16.955C18.145 17.3262 17.4325 18.1637 17.2162 18.4112C17 18.6587 16.7825 18.69 16.4112 18.5037C16.04 18.3175 14.8425 17.9262 13.4237 16.66C12.32 15.675 11.5737 14.4587 11.3575 14.0862C11.1412 13.715 11.335 13.5137 11.52 13.3287C11.6875 13.1625 11.8912 12.895 12.0775 12.6775C12.2662 12.4625 12.3275 12.3075 12.4525 12.0587C12.5762 11.8112 12.515 11.5937 12.4212 11.4075C12.3275 11.2225 11.585 9.39373 11.2762 8.64998C10.9737 7.92623 10.6675 8.02373 10.44 8.01248L9.72748 7.99998C9.47998 7.99998 9.07748 8.09248 8.73748 8.46498C8.39748 8.83748 7.43748 9.73498 7.43748 11.5637C7.43748 13.3925 8.76873 15.1587 8.95373 15.4062C9.13998 15.6537 11.5725 19.4062 15.2987 21.015C16.185 21.3975 16.8775 21.6262 17.4162 21.7975C18.3062 22.08 19.1162 22.04 19.7562 21.945C20.47 21.8387 21.9537 21.0462 22.2637 20.1787C22.5737 19.31 22.5737 18.5662 22.48 18.4112Z" fill="currentColor"/></svg></a></li>
+                <li><a href="https://t.me/wimpell" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram" id="telegram"><svg aria-hidden="true" class="s-icon" fill="currentColor" width="30px" height="30px" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
+            </ul>
+        </footer>
+        <div class="pop_up hiden">
+        <div class="pop_up_container">
+        <div class="pop_up_body">
+        <p data-i18n="form.intro"></p>
+        <form class="form grid-container" id="form" action="/api/send" method="POST">
+        <div class="textbox item1">
+        <label for="fname" data-i18n="form.firstName"></label>
+        <input class="input" id="fname" type="text" name="fname" autocomplete="given-name" enterkeyhint="go" required data-i18n-placeholder="form.firstNamePlaceholder">
+        <span class="asterix">*</span>
+        </div>
+        <div class="textbox item2">
+        <label for="lname" data-i18n="form.lastName"></label>
+        <input class="input" id="lname" type="text" name="lname" autocomplete="family-name" required data-i18n-placeholder="form.lastNamePlaceholder">
+        <span class="asterix">*</span>
+        </div>
+        <div class="textbox item3">
+        <label for="email" data-i18n="form.email"></label>
+        <input class="input" id="email" type="email" name="email" autocomplete="email" required data-i18n-placeholder="form.emailPlaceholder">
+        <span class="asterix">*</span>
+        </div>
+        <div style="display:none;">
+        <input type="text" name="email_confirm" id="email_confirm">
+        </div>
+        <div class="textbox item4">
+        <label for="phone" data-i18n="form.phone"></label>
+        <input class="input" id="phone" type="tel" name="phone" autocomplete="tel" data-i18n-placeholder="form.phonePlaceholder">
+        </div>
+        <div class="textbox item5">
+        <label for="description" data-i18n="form.description"></label>
+        <textarea class="textarea" name="description" id="description" required data-i18n-placeholder="form.descriptionPlaceholder"></textarea>
+        <span class="asterix">*</span>
+        </div>
+        <altcha-widget
+        class="altcha-widget item-altcha"
+        challenge="/api/altcha"
+        auto="onsubmit"
+        ></altcha-widget>
+        <button type="submit" class="btn btn--primary item6" data-i18n="form.send"></button>
+        </form>
+        <button type="button" class="pop_up_close icon-btn" data-i18n-aria="form.close"><i data-lucide="x"></i></button>
+        </div>
+        </div>
+        </div>
         <script type="module" src="./src/js/main.js"></script>
         <script type="module" src="./src/js/popup.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.0/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.0/ScrollTrigger.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     </body>
 </html>

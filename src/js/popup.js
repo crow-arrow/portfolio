@@ -1,3 +1,5 @@
+import Toastify from "toastify-js";
+import "toastify-js/src/toastify.css";
 import "altcha";
 import "altcha/i18n/de";
 import { getLocale, t } from "./i18n.js";
@@ -57,7 +59,7 @@ const closeButton = document.querySelector(".pop_up_close");
 const form = document.getElementById("form");
 
 
-// Сохраняем исходный родительский элемент модалки
+// Remember where the popup was, to put it back on close
 let originalParent = popup.parentNode;
 let originalNextSibling = popup.nextSibling;
 let scrollPosition = 0;

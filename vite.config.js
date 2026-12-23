@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import { createAltchaChallenge } from "./api/altcha-core.js";
 
@@ -22,6 +23,38 @@ function applyApiEnv(mode) {
       process.env[key] = env[key];
     }
   }
+}
+
+// Puts the English texts from src/i18n/en.json into the page, so crawlers and
+// visitors without JavaScript get a complete page and the texts live in one place.
+function staticTexts() {
+  const escape = (text) =>
+    text.replace(/&(?!\w+;)/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+  return {
+    name: "static-texts",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        const file = new URL("./src/i18n/en.json", import.meta.url);
+        const dictionary = JSON.parse(readFileSync(file, "utf8"));
+        const text = (path) => {
+          const value = path.split(".").reduce((node, key) => node?.[key], dictionary);
+          if (typeof value !== "string") throw new Error(`Missing text in en.json: ${path}`);
+          return value;
+        };
+
+        return html
+          .replace(/%([a-z]\w*(?:\.\w+)+)%/gi, (_, path) => escape(text(path)))
+          .replace(/(<[^>]*\sdata-i18n="([^"]+)"[^>]*>)(?=<\/)/g, (tag, _, path) => tag + escape(text(path)))
+          .replace(/(<[^>]*\sdata-i18n-html="([^"]+)"[^>]*>)(?=<\/)/g, (tag, _, path) => tag + text(path))
+          .replace(/\sdata-i18n-(aria|alt|placeholder)="([^"]+)"/g, (attribute, kind, path) => {
+            const name = kind === "aria" ? "aria-label" : kind;
+            return `${attribute} ${name}="${escape(text(path))}"`;
+          });
+      },
+    },
+  };
 }
 
 function readJsonBody(req) {
@@ -145,5 +178,5 @@ function apiDevPlugin() {
 }
 
 export default defineConfig(({ command }) => ({
-  plugins: command === "serve" ? [apiDevPlugin()] : [],
+  plugins: command === "serve" ? [staticTexts(), apiDevPlugin()] : [staticTexts()],
 }));

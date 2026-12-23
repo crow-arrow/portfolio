@@ -1,0 +1,57 @@
+import {
+  createIcons,
+  Activity,
+  ArrowUpRight,
+  Bell,
+  Cloud,
+  Code,
+  Cpu,
+  Database,
+  FileText,
+  GitMerge,
+  HardDrive,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Send,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Sun,
+  Terminal,
+  Users,
+  X,
+} from "lucide";
+
+const icons = {
+  Activity,
+  ArrowUpRight,
+  Bell,
+  Cloud,
+  Code,
+  Cpu,
+  Database,
+  FileText,
+  GitMerge,
+  HardDrive,
+  Layers,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Send,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Sun,
+  Terminal,
+  Users,
+  X,
+};
+
+// Replaces every <i data-lucide="..."> on the page with an inline SVG icon.
+export function initIcons() {
+  createIcons({ icons, attrs: { "stroke-width": 1.75, "aria-hidden": "true" } });
+}
