@@ -24,6 +24,13 @@ function detectLocale() {
 }
 
 function applyMeta() {
+  // Legal pages name their title in <html data-title="...">.
+  const { title } = document.documentElement.dataset;
+  if (title) {
+    document.title = `${t(title)} — Amal Yuldashev`;
+    return;
+  }
+
   document.title = t("meta.title");
 
   const description = document.querySelector('meta[name="description"]');
@@ -52,11 +59,7 @@ function applyCvLink() {
   link.setAttribute("rel", "noopener noreferrer");
 }
 
-function applyTranslations() {
-  document.documentElement.lang = currentLocale;
-  applyMeta();
-  applyCvLink();
-
+function applyTexts() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
@@ -64,6 +67,61 @@ function applyTranslations() {
   document.querySelectorAll("[data-i18n-html]").forEach((element) => {
     element.innerHTML = t(element.dataset.i18nHtml);
   });
+}
+
+// Keeps buttons and tags the same size when the language changes: each gets the
+// width that the longer of its translations needs.
+function reserveSpace() {
+  const targets = new Set();
+  document.querySelectorAll("main [data-i18n], main [data-i18n-html]").forEach((element) => {
+    const box = element.closest(".btn, .text-link, .tags li");
+    if (box) targets.add(box);
+  });
+
+  targets.forEach((element) => {
+    element.style.minWidth = "";
+  });
+
+  // Phones show one section at a time, and a hidden section has no size to measure.
+  if (matchMedia("(max-width: 640px)").matches) return;
+
+  const visibleLocale = currentLocale;
+  const needed = new Map();
+  for (const locale of Object.keys(dictionaries)) {
+    currentLocale = locale;
+    applyTexts();
+    targets.forEach((element) => {
+      needed.set(element, Math.max(needed.get(element) || 0, element.getBoundingClientRect().width));
+    });
+  }
+  currentLocale = visibleLocale;
+  applyTexts();
+
+  targets.forEach((element) => {
+    element.style.minWidth = `${needed.get(element)}px`;
+  });
+}
+
+function keepSpaceReserved() {
+  reserveSpace();
+  document.fonts?.ready.then(reserveSpace);
+
+  let width = window.innerWidth;
+  let timer;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(reserveSpace, 100);
+  });
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLocale;
+  applyMeta();
+  applyCvLink();
+
+  applyTexts();
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
@@ -81,9 +139,6 @@ function applyTranslations() {
     element.setAttribute("aria-label", t(element.dataset.i18nAria));
   });
 
-  document.querySelectorAll(".lang-switch").forEach((element) => {
-    element.dataset.locale = currentLocale;
-  });
 
   document.querySelectorAll(".lang-switch__btn").forEach((button) => {
     const isActive = button.dataset.lang === currentLocale;
@@ -104,6 +159,7 @@ export function setLocale(locale) {
 export function initI18n() {
   currentLocale = detectLocale();
   applyTranslations();
+  keepSpaceReserved();
 }
 
 function openCvPreview(href) {

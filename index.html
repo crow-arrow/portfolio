@@ -27,20 +27,25 @@
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Amal Yuldashev",
-            "jobTitle": "DevOps Engineer",
+            "jobTitle": "Infrastructure & DevOps Engineer",
             "url": "https://amal-yuldashev.com/",
             "sameAs": ["https://github.com/crow-arrow", "https://www.linkedin.com/in/amalyuldashev/"],
             "knowsAbout": ["DevOps", "Infrastructure as Code", "Ansible", "Docker", "CI/CD", "Linux", "Observability"]
         }
         </script>
         <script>
-            // Set the theme before the first paint: the saved choice, else light by day and dark by night.
+            // Set theme and language before the first paint. Theme: the saved choice, else light by day and dark by night.
             (function () {
                 var theme = null;
                 try { theme = localStorage.getItem("theme"); } catch (e) {}
                 var hour = new Date().getHours();
                 if (!theme) theme = hour >= 6 && hour < 19 ? "light" : "dark";
                 document.documentElement.classList.toggle("litemode", theme === "light");
+                try {
+                    var lang = localStorage.getItem("portfolio-lang");
+                    if (lang !== "en" && lang !== "de") lang = /^de/i.test(navigator.language) ? "de" : "en";
+                    document.documentElement.lang = lang;
+                } catch (e) {}
             })();
         </script>
         <link rel="stylesheet" href="./src/css/styles.css">
@@ -49,9 +54,10 @@
         <a class="skip" href="#main" data-i18n="nav.skip"></a>
         <header class="header">
             <div class="header__inner container">
-                <a class="header__logo" href="/" id="home" data-i18n-aria="nav.home"><svg width="153" height="30" viewBox="0 0 153 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 21.6406C12.5 20.7656 12.7969 20.0312 13.3906 19.4375C14.0156 18.8125 14.7656 18.5 15.6406 18.5H22.8125L21.5938 15.0312C21.0938 13.75 20.5938 12.5469 20.0938 11.4219C19.625 10.2656 19.0781 9.21875 18.4531 8.28125C17.8906 7.34375 17.25 6.84375 16.5312 6.78125C15.7812 6.84375 15.1094 7.34375 14.5156 8.28125C13.9219 9.21875 13.375 10.2656 12.875 11.4219C12.4062 12.5469 11.9219 13.75 11.4219 15.0312L6.96875 27.2188C6.65625 27.875 6.25 28.4219 5.75 28.8594C5.28125 29.2656 4.5625 29.4688 3.59375 29.4688C2.6875 29.4688 1.9375 29.1562 1.34375 28.5312C0.78125 27.9062 0.53125 27.1562 0.59375 26.2812C0.625 25.875 0.71875 25.5 0.875 25.1562L6.03125 11.8438C7.46875 8.34375 8.90625 5.51562 10.3438 3.35938C11.75 1.23438 13.8125 0.15625 16.5312 0.125C19.2188 0.15625 21.2656 1.23438 22.6719 3.35938C24.1094 5.45312 25.5469 8.28125 26.9844 11.8438L32.1406 25.1562C32.2969 25.5 32.3906 25.875 32.4219 26.2812C32.4844 27.1562 32.2188 27.9062 31.625 28.5312C31.0625 29.1562 30.3281 29.4688 29.4219 29.4688C28.3906 29.4688 27.625 29.2656 27.125 28.8594C26.6562 28.4219 26.2656 27.875 25.9531 27.2188L25.0625 24.7812H15.6406C14.7656 24.7812 14.0312 24.4688 13.4375 23.8438C12.8125 23.25 12.5 22.5156 12.5 21.6406ZM47.0469 6.92188C48.1406 6.92188 49.2031 7.10938 50.2344 7.48438C51.2969 7.85938 52.3125 8.40625 53.2812 9.125C53.4375 9.28125 53.6094 9.4375 53.7969 9.59375C53.9531 9.4375 54.125 9.28125 54.3125 9.125C55.2812 8.40625 56.2812 7.85938 57.3125 7.48438C58.375 7.10938 59.4375 6.92188 60.5 6.92188C61.5938 6.92188 62.6562 7.10938 63.6875 7.48438C64.75 7.85938 65.75 8.42188 66.6875 9.17188C67.6562 9.89062 68.5 10.8594 69.2188 12.0781C69.9688 13.2969 70.3438 14.75 70.3438 16.4375V26.4219C70.1562 28.2969 69.125 29.3125 67.25 29.4688C66.375 29.4688 65.6094 29.1875 64.9531 28.625C64.3281 28.0312 64.0156 27.2969 64.0156 26.4219V16.8125C64.0156 16.0625 63.875 15.4375 63.5938 14.9375C63.3125 14.4062 63 14 62.6562 13.7188C62.3125 13.4062 61.9531 13.1875 61.5781 13.0625C61.2031 12.9062 60.8281 12.8281 60.4531 12.8281C60.0781 12.8281 59.7031 12.9062 59.3281 13.0625C58.9844 13.1875 58.6406 13.4062 58.2969 13.7188C57.9531 14 57.6406 14.4062 57.3594 14.9375C57.0781 15.4375 56.9219 16.0625 56.8906 16.8125V26.4219C56.7031 28.2969 55.6719 29.3125 53.7969 29.4688C52.9219 29.4688 52.1562 29.1875 51.5 28.625C50.875 28.0312 50.5625 27.2969 50.5625 26.4219V16.8125C50.5625 16.0625 50.4219 15.4375 50.1406 14.9375C49.8594 14.4062 49.5469 14 49.2031 13.7188C48.8594 13.4062 48.5 13.1875 48.125 13.0625C47.75 12.9062 47.375 12.8281 47 12.8281C46.625 12.8281 46.25 12.9062 45.875 13.0625C45.5312 13.1875 45.1875 13.4062 44.8438 13.7188C44.5 14 44.1875 14.4062 43.9062 14.9375C43.625 15.4375 43.4688 16.0625 43.4375 16.8125V26.4219C43.2812 28.2969 42.2656 29.3125 40.3906 29.4688C39.5156 29.4688 38.75 29.1875 38.0938 28.625C37.4688 28.0312 37.1562 27.2969 37.1562 26.4219V16.4375C37.2188 14.75 37.6094 13.2969 38.3281 12.0781C39.0469 10.8594 39.8906 9.89062 40.8594 9.17188C41.8281 8.42188 42.8281 7.85938 43.8594 7.48438C44.9219 7.10938 45.9844 6.92188 47.0469 6.92188ZM102.359 26.4219V15.125C102.359 14.3438 101.953 13.9375 101.141 13.9062H84.7344C84.1406 13.9375 83.625 14.2031 83.1875 14.7031C82.75 15.1719 82.4219 15.7344 82.2031 16.3906C82.0156 17.0156 81.9219 17.6562 81.9219 18.3125C81.9219 18.9375 82.0156 19.5781 82.2031 20.2344C82.4219 20.8594 82.75 21.4219 83.1875 21.9219C83.625 22.3906 84.1406 22.625 84.7344 22.625H96.7344C97.6094 22.625 98.3438 22.9375 98.9375 23.5625C99.5625 24.1562 99.875 24.8906 99.875 25.7656C99.875 26.6406 99.5625 27.375 98.9375 27.9688C98.3438 28.5938 97.6094 28.9062 96.7344 28.9062H84.9219C82.7344 28.875 80.9219 28.2656 79.4844 27.0781C78.0781 25.8594 77.0625 24.5 76.4375 23C75.8438 21.4688 75.5469 19.8906 75.5469 18.2656C75.5469 16.7031 75.8594 15.1719 76.4844 13.6719C77.1094 12.1406 78.125 10.7812 79.5312 9.59375C80.9375 8.375 83.0156 7.71875 85.7656 7.625H105.453C106.328 7.625 107.078 7.92188 107.703 8.51562C108.328 9.07812 108.656 9.79688 108.688 10.6719V26.4219C108.688 27.2969 108.359 28.0312 107.703 28.625C107.078 29.1875 106.328 29.4688 105.453 29.4688C103.578 29.3125 102.547 28.2969 102.359 26.4219ZM117.969 0.5C118.812 0.53125 119.531 0.84375 120.125 1.4375C120.719 2 121.031 2.70312 121.062 3.54688V26.5156C120.875 28.3906 119.844 29.4062 117.969 29.5625C117.094 29.5625 116.328 29.2812 115.672 28.7188C115.047 28.125 114.734 27.3906 114.734 26.5156V3.54688C114.766 2.67188 115.094 1.95312 115.719 1.39062C116.344 0.796875 117.094 0.5 117.969 0.5Z" fill="currentColor"/><path d="M147.844 29.6562C146.594 29.6562 145.547 29.2188 144.703 28.3438C143.891 27.4688 143.484 26.375 143.484 25.0625C143.484 23.75 143.891 22.6562 144.703 21.7812C145.547 20.9062 146.594 20.4688 147.844 20.4688C149.094 20.4688 150.141 20.9062 150.984 21.7812C151.828 22.6562 152.25 23.75 152.25 25.0625C152.25 26.375 151.828 27.4688 150.984 28.3438C150.141 29.2188 149.094 29.6562 147.844 29.6562Z" fill="#FF6900"/></svg></a>
+                <a class="header__logo" href="#hero" id="home" data-i18n-aria="nav.home"><svg width="153" height="30" viewBox="0 0 153 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 21.6406C12.5 20.7656 12.7969 20.0312 13.3906 19.4375C14.0156 18.8125 14.7656 18.5 15.6406 18.5H22.8125L21.5938 15.0312C21.0938 13.75 20.5938 12.5469 20.0938 11.4219C19.625 10.2656 19.0781 9.21875 18.4531 8.28125C17.8906 7.34375 17.25 6.84375 16.5312 6.78125C15.7812 6.84375 15.1094 7.34375 14.5156 8.28125C13.9219 9.21875 13.375 10.2656 12.875 11.4219C12.4062 12.5469 11.9219 13.75 11.4219 15.0312L6.96875 27.2188C6.65625 27.875 6.25 28.4219 5.75 28.8594C5.28125 29.2656 4.5625 29.4688 3.59375 29.4688C2.6875 29.4688 1.9375 29.1562 1.34375 28.5312C0.78125 27.9062 0.53125 27.1562 0.59375 26.2812C0.625 25.875 0.71875 25.5 0.875 25.1562L6.03125 11.8438C7.46875 8.34375 8.90625 5.51562 10.3438 3.35938C11.75 1.23438 13.8125 0.15625 16.5312 0.125C19.2188 0.15625 21.2656 1.23438 22.6719 3.35938C24.1094 5.45312 25.5469 8.28125 26.9844 11.8438L32.1406 25.1562C32.2969 25.5 32.3906 25.875 32.4219 26.2812C32.4844 27.1562 32.2188 27.9062 31.625 28.5312C31.0625 29.1562 30.3281 29.4688 29.4219 29.4688C28.3906 29.4688 27.625 29.2656 27.125 28.8594C26.6562 28.4219 26.2656 27.875 25.9531 27.2188L25.0625 24.7812H15.6406C14.7656 24.7812 14.0312 24.4688 13.4375 23.8438C12.8125 23.25 12.5 22.5156 12.5 21.6406ZM47.0469 6.92188C48.1406 6.92188 49.2031 7.10938 50.2344 7.48438C51.2969 7.85938 52.3125 8.40625 53.2812 9.125C53.4375 9.28125 53.6094 9.4375 53.7969 9.59375C53.9531 9.4375 54.125 9.28125 54.3125 9.125C55.2812 8.40625 56.2812 7.85938 57.3125 7.48438C58.375 7.10938 59.4375 6.92188 60.5 6.92188C61.5938 6.92188 62.6562 7.10938 63.6875 7.48438C64.75 7.85938 65.75 8.42188 66.6875 9.17188C67.6562 9.89062 68.5 10.8594 69.2188 12.0781C69.9688 13.2969 70.3438 14.75 70.3438 16.4375V26.4219C70.1562 28.2969 69.125 29.3125 67.25 29.4688C66.375 29.4688 65.6094 29.1875 64.9531 28.625C64.3281 28.0312 64.0156 27.2969 64.0156 26.4219V16.8125C64.0156 16.0625 63.875 15.4375 63.5938 14.9375C63.3125 14.4062 63 14 62.6562 13.7188C62.3125 13.4062 61.9531 13.1875 61.5781 13.0625C61.2031 12.9062 60.8281 12.8281 60.4531 12.8281C60.0781 12.8281 59.7031 12.9062 59.3281 13.0625C58.9844 13.1875 58.6406 13.4062 58.2969 13.7188C57.9531 14 57.6406 14.4062 57.3594 14.9375C57.0781 15.4375 56.9219 16.0625 56.8906 16.8125V26.4219C56.7031 28.2969 55.6719 29.3125 53.7969 29.4688C52.9219 29.4688 52.1562 29.1875 51.5 28.625C50.875 28.0312 50.5625 27.2969 50.5625 26.4219V16.8125C50.5625 16.0625 50.4219 15.4375 50.1406 14.9375C49.8594 14.4062 49.5469 14 49.2031 13.7188C48.8594 13.4062 48.5 13.1875 48.125 13.0625C47.75 12.9062 47.375 12.8281 47 12.8281C46.625 12.8281 46.25 12.9062 45.875 13.0625C45.5312 13.1875 45.1875 13.4062 44.8438 13.7188C44.5 14 44.1875 14.4062 43.9062 14.9375C43.625 15.4375 43.4688 16.0625 43.4375 16.8125V26.4219C43.2812 28.2969 42.2656 29.3125 40.3906 29.4688C39.5156 29.4688 38.75 29.1875 38.0938 28.625C37.4688 28.0312 37.1562 27.2969 37.1562 26.4219V16.4375C37.2188 14.75 37.6094 13.2969 38.3281 12.0781C39.0469 10.8594 39.8906 9.89062 40.8594 9.17188C41.8281 8.42188 42.8281 7.85938 43.8594 7.48438C44.9219 7.10938 45.9844 6.92188 47.0469 6.92188ZM102.359 26.4219V15.125C102.359 14.3438 101.953 13.9375 101.141 13.9062H84.7344C84.1406 13.9375 83.625 14.2031 83.1875 14.7031C82.75 15.1719 82.4219 15.7344 82.2031 16.3906C82.0156 17.0156 81.9219 17.6562 81.9219 18.3125C81.9219 18.9375 82.0156 19.5781 82.2031 20.2344C82.4219 20.8594 82.75 21.4219 83.1875 21.9219C83.625 22.3906 84.1406 22.625 84.7344 22.625H96.7344C97.6094 22.625 98.3438 22.9375 98.9375 23.5625C99.5625 24.1562 99.875 24.8906 99.875 25.7656C99.875 26.6406 99.5625 27.375 98.9375 27.9688C98.3438 28.5938 97.6094 28.9062 96.7344 28.9062H84.9219C82.7344 28.875 80.9219 28.2656 79.4844 27.0781C78.0781 25.8594 77.0625 24.5 76.4375 23C75.8438 21.4688 75.5469 19.8906 75.5469 18.2656C75.5469 16.7031 75.8594 15.1719 76.4844 13.6719C77.1094 12.1406 78.125 10.7812 79.5312 9.59375C80.9375 8.375 83.0156 7.71875 85.7656 7.625H105.453C106.328 7.625 107.078 7.92188 107.703 8.51562C108.328 9.07812 108.656 9.79688 108.688 10.6719V26.4219C108.688 27.2969 108.359 28.0312 107.703 28.625C107.078 29.1875 106.328 29.4688 105.453 29.4688C103.578 29.3125 102.547 28.2969 102.359 26.4219ZM117.969 0.5C118.812 0.53125 119.531 0.84375 120.125 1.4375C120.719 2 121.031 2.70312 121.062 3.54688V26.5156C120.875 28.3906 119.844 29.4062 117.969 29.5625C117.094 29.5625 116.328 29.2812 115.672 28.7188C115.047 28.125 114.734 27.3906 114.734 26.5156V3.54688C114.766 2.67188 115.094 1.95312 115.719 1.39062C116.344 0.796875 117.094 0.5 117.969 0.5Z" fill="currentColor"/><path d="M147.844 29.6562C146.594 29.6562 145.547 29.2188 144.703 28.3438C143.891 27.4688 143.484 26.375 143.484 25.0625C143.484 23.75 143.891 22.6562 144.703 21.7812C145.547 20.9062 146.594 20.4688 147.844 20.4688C149.094 20.4688 150.141 20.9062 150.984 21.7812C151.828 22.6562 152.25 23.75 152.25 25.0625C152.25 26.375 151.828 27.4688 150.984 28.3438C150.141 29.2188 149.094 29.6562 147.844 29.6562Z" fill="#FF6900"/></svg></a>
                 <nav class="nav" id="nav" data-i18n-aria="nav.menu">
                     <ul>
+                        <li class="nav__glider" aria-hidden="true"></li>
                         <li><a class="nav__link" href="#projects" data-i18n="nav.projects"></a></li>
                         <li><a class="nav__link" href="#skills" data-i18n="nav.skills"></a></li>
                         <li><a class="nav__link" href="#experience" data-i18n="nav.experience"></a></li>
@@ -59,12 +65,13 @@
                     </ul>
                 </nav>
                 <div class="header__actions">
-                    <div class="lang-switch" role="group" data-locale="en" data-i18n-aria="nav.language">
+                    <div class="lang-switch" role="group" data-i18n-aria="nav.language">
+                        <span class="lang-switch__glider" aria-hidden="true"></span>
                         <button type="button" class="lang-switch__btn is-active" data-lang="en" aria-pressed="true">EN</button>
                         <button type="button" class="lang-switch__btn" data-lang="de" aria-pressed="false">DE</button>
                     </div>
                     <button type="button" class="icon-btn" id="theme-switch" data-i18n-aria="nav.theme"><span class="only-dark"><i data-lucide="sun"></i></span><span class="only-light"><i data-lucide="moon"></i></span></button>
-                    <button type="button" class="btn btn--primary btn--small js-open-popup" id="open_pop_up" data-i18n="nav.hireMe"></button>
+                    <button type="button" class="btn btn--primary js-open-popup" id="open_pop_up" data-i18n="nav.hireMe"></button>
                     <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false" data-i18n-aria="nav.menu"><span class="nav-toggle__open"><i data-lucide="menu"></i></span><span class="nav-toggle__close"><i data-lucide="x"></i></span></button>
                 </div>
             </div>
@@ -77,17 +84,17 @@
                     <p class="hero__lead" data-i18n="hero.lead"></p>
                     <div class="hero__actions">
                         <a class="btn btn--primary" href="/api/cv?lang=en" data-cv-link target="_blank" rel="noopener noreferrer"><i data-lucide="file-text"></i><span data-i18n="hero.viewCv"></span></a>
-                        <a class="btn btn--ghost" href="https://github.com/crow-arrow" target="_blank" rel="noopener"><i data-lucide="code"></i><span>GitHub</span></a>
+                        <a class="btn btn--ghost" href="https://github.com/crow-arrow" target="_blank" rel="noopener"><i data-lucide="code-xml"></i><span>GitHub</span></a>
                         <a class="btn btn--ghost" href="https://www.linkedin.com/in/amalyuldashev/" target="_blank" rel="noopener"><i data-lucide="arrow-up-right"></i><span>LinkedIn</span></a>
                     </div>
                     <p class="hero__note"><i data-lucide="map-pin"></i><span data-i18n="hero.note"></span></p>
                 </div>
-                <div class="hero__photo"><img src="./public/images/profile.avif" width="500" height="500" fetchpriority="high" data-i18n-alt="hero.portraitAlt"></div>
+                <div class="hero__photo"><img src="./public/images/profile.avif" width="1000" height="1109" fetchpriority="high" data-i18n-alt="hero.portraitAlt"></div>
                 <ul class="metrics">
-                    <li><b data-i18n="hero.m1v"></b><span data-i18n="hero.m1"></span></li>
-                    <li><b data-i18n="hero.m2v"></b><span data-i18n="hero.m2"></span></li>
-                    <li><b data-i18n="hero.m3v"></b><span data-i18n="hero.m3"></span></li>
-                    <li><b data-i18n="hero.m4v"></b><span data-i18n="hero.m4"></span></li>
+                    <li><span class="metric__label"><i data-lucide="cloud"></i><span data-i18n="hero.m1k"></span></span><span class="metric__value"><b data-i18n="hero.m1v"></b></span><span class="metric__note" data-i18n="hero.m1"></span></li>
+                    <li><span class="metric__label"><i data-lucide="terminal"></i><span data-i18n="hero.m2k"></span></span><span class="metric__value"><del class="badge badge--old" data-i18n="hero.m2from"></del><i data-lucide="arrow-right"></i><ins class="badge badge--new" data-i18n="hero.m2to"></ins></span><span class="metric__note" data-i18n="hero.m2"></span></li>
+                    <li><span class="metric__label"><i data-lucide="cpu"></i><span data-i18n="hero.m3k"></span></span><span class="metric__value"><del class="badge badge--old" data-i18n="hero.m3from"></del><i data-lucide="arrow-right"></i><ins class="badge badge--new" data-i18n="hero.m3to"></ins></span><span class="metric__note" data-i18n="hero.m3"></span></li>
+                    <li><span class="metric__label"><i data-lucide="git-merge"></i><span data-i18n="hero.m4k"></span></span><span class="metric__value"><span class="badge badge--new"><i data-lucide="check"></i><span data-i18n="hero.m4v"></span></span></span><span class="metric__note" data-i18n="hero.m4"></span></li>
                 </ul>
             </section>
             <section class="section container" id="projects">
@@ -104,12 +111,21 @@
                                 <li data-i18n-html="projects.homelab.b3"></li>
                                 <li data-i18n-html="projects.homelab.b4"></li>
                             </ul>
-                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Docker</li><li>Restic / Backrest</li><li>NetBird</li><li>Beszel</li><li>Healthchecks</li><li>systemd</li><li>CI</li></ul>
-                            <a class="btn btn--ghost" href="https://github.com/crow-arrow/ansible-demo" target="_blank" rel="noopener"><i data-lucide="code"></i><span data-i18n="projects.viewCode"></span></a>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Docker</li><li>Restic / Backrest</li><li>NetBird</li><li>Beszel</li><li>Healthchecks.io</li><li>systemd</li><li>CI</li></ul>
+                            <a class="text-link" href="https://github.com/crow-arrow/ansible-demo" target="_blank" rel="noopener"><span data-i18n="projects.viewCode"></span><i data-lucide="arrow-up-right"></i></a>
                         </div>
                         <figure class="diagram" data-i18n-aria="projects.homelab.diagram">
                             <figcaption data-i18n="projects.architecture"></figcaption>
-                            <div class="node"><i data-lucide="smartphone"></i><div><b data-i18n="projects.homelab.d.users"></b><span data-i18n="projects.homelab.d.usersSub"></span></div></div><div class="link"><span data-i18n="projects.homelab.d.overlay"></span></div><div class="node node--accent"><i data-lucide="server"></i><div><b data-i18n="projects.homelab.d.host"></b><span data-i18n="projects.homelab.d.hostSub"></span></div></div><div class="split"><div><div class="link"><span data-i18n="projects.homelab.d.nightly"></span></div><div class="node"><i data-lucide="shield-check"></i><div><b data-i18n="projects.homelab.d.remote"></b><span data-i18n="projects.homelab.d.remoteSub"></span></div></div></div><div><div class="link"><span data-i18n="projects.homelab.d.weekly"></span></div><div class="node"><i data-lucide="hard-drive"></i><div><b data-i18n="projects.homelab.d.cold"></b><span data-i18n="projects.homelab.d.coldSub"></span></div></div></div></div><div class="link"><span data-i18n="projects.homelab.d.drill"></span></div><div class="node"><i data-lucide="bell"></i><div><b data-i18n="projects.homelab.d.check"></b><span data-i18n="projects.homelab.d.checkSub"></span></div></div>
+                            <div class="flow">
+                                <div class="node node--start" data-node="users"><i data-lucide="smartphone"></i><div><b data-i18n="projects.homelab.d.users"></b><span data-i18n="projects.homelab.d.usersSub"></span></div></div>
+                                <div class="node node--accent node--end" data-node="host"><i data-lucide="server"></i><div><b data-i18n="projects.homelab.d.host"></b><span data-i18n="projects.homelab.d.hostSub"></span></div></div>
+                                <div class="split"><div class="node" data-node="remote"><i data-lucide="shield-check"></i><div><b data-i18n="projects.homelab.d.remote"></b><span data-i18n="projects.homelab.d.remoteSub"></span></div></div><div class="node" data-node="cold"><i data-lucide="hard-drive"></i><div><b data-i18n="projects.homelab.d.cold"></b><span data-i18n="projects.homelab.d.coldSub"></span></div></div></div>
+                                <div class="node" data-node="check"><i data-lucide="bell"></i><div><b data-i18n="projects.homelab.d.check"></b><span data-i18n="projects.homelab.d.checkSub"></span></div></div>
+                                <span class="wire" data-from="users" data-to="host" data-i18n="projects.homelab.d.overlay"></span>
+                                <span class="wire" data-from="host" data-to="remote" data-i18n="projects.homelab.d.nightly"></span>
+                                <span class="wire" data-from="host" data-to="cold" data-i18n="projects.homelab.d.weekly"></span>
+                                <span class="wire" data-from="remote cold" data-to="check" data-i18n="projects.homelab.d.drill"></span>
+                            </div>
                         </figure>
                     </article>
                     <article class="project" id="project-cloud-manager">
@@ -123,11 +139,18 @@
                                 <li data-i18n-html="projects.cloud.b3"></li>
                                 <li data-i18n-html="projects.cloud.b4"></li>
                             </ul>
-                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Docker</li><li>GitHub Actions</li><li>Cloudflare</li><li>NetBird</li><li>Grafana</li><li>PostgreSQL</li></ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>GitHub Actions</li><li>PostgreSQL</li><li>Caddy</li><li>NetBird</li><li>Prometheus</li><li>Grafana</li></ul>
                         </div>
                         <figure class="diagram" data-i18n-aria="projects.cloud.diagram">
                             <figcaption data-i18n="projects.architecture"></figcaption>
-                            <div class="node"><i data-lucide="users"></i><div><b data-i18n="projects.cloud.d.ops"></b><span data-i18n="projects.cloud.d.opsSub"></span></div></div><div class="link"><span data-i18n="projects.cloud.d.edge"></span></div><div class="node node--accent"><i data-lucide="cloud"></i><div><b data-i18n="projects.cloud.d.core"></b><span data-i18n="projects.cloud.d.coreSub"></span></div></div><div class="link"><span data-i18n="projects.cloud.d.net"></span></div><div class="split"><div class="node"><i data-lucide="cpu"></i><div><b data-i18n="projects.cloud.d.pi"></b><span data-i18n="projects.cloud.d.piSub"></span></div></div><div class="node"><i data-lucide="activity"></i><div><b data-i18n="projects.cloud.d.obs"></b><span data-i18n="projects.cloud.d.obsSub"></span></div></div></div>
+                            <div class="flow">
+                                <div class="node node--end" data-node="ops"><i data-lucide="users"></i><div><b data-i18n="projects.cloud.d.ops"></b><span data-i18n="projects.cloud.d.opsSub"></span></div></div>
+                                <div class="node node--accent node--start" data-node="core"><i data-lucide="cloud"></i><div><b data-i18n="projects.cloud.d.core"></b><span data-i18n="projects.cloud.d.coreSub"></span></div></div>
+                                <div class="split"><div class="node" data-node="pi"><i data-lucide="cpu"></i><div><b data-i18n="projects.cloud.d.pi"></b><span data-i18n="projects.cloud.d.piSub"></span></div></div><div class="node" data-node="obs"><i data-lucide="activity"></i><div><b data-i18n="projects.cloud.d.obs"></b><span data-i18n="projects.cloud.d.obsSub"></span></div></div></div>
+                                <span class="wire" data-from="ops" data-to="core" data-i18n="projects.cloud.d.edge"></span>
+                                <span class="wire" data-from="core" data-to="pi" data-i18n="projects.cloud.d.net"></span>
+                                <span class="wire" data-from="core" data-to="obs" data-i18n="projects.cloud.d.metrics"></span>
+                            </div>
                         </figure>
                     </article>
                     <article class="project" id="project-atlassian">
@@ -144,7 +167,13 @@
                         </div>
                         <figure class="diagram" data-i18n-aria="projects.atlassian.diagram">
                             <figcaption data-i18n="projects.architecture"></figcaption>
-                            <div class="node"><i data-lucide="database"></i><div><b data-i18n="projects.atlassian.d.prod"></b><span data-i18n="projects.atlassian.d.prodSub"></span></div></div><div class="link"><span data-i18n="projects.atlassian.d.l1"></span></div><div class="node node--accent"><i data-lucide="terminal"></i><div><b data-i18n="projects.atlassian.d.ans"></b><span data-i18n="projects.atlassian.d.ansSub"></span></div></div><div class="link"><span data-i18n="projects.atlassian.d.l2"></span></div><div class="split"><div class="node"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.int"></b><span data-i18n="projects.atlassian.d.intSub"></span></div></div><div class="node"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.dev"></b><span data-i18n="projects.atlassian.d.devSub"></span></div></div></div>
+                            <div class="flow">
+                                <div class="node node--start" data-node="prod"><i data-lucide="database"></i><div><b data-i18n="projects.atlassian.d.prod"></b><span data-i18n="projects.atlassian.d.prodSub"></span></div></div>
+                                <div class="node node--accent node--end" data-node="ans"><i data-lucide="terminal"></i><div><b data-i18n="projects.atlassian.d.ans"></b><span data-i18n="projects.atlassian.d.ansSub"></span></div></div>
+                                <div class="split"><div class="node" data-node="int"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.int"></b><span data-i18n="projects.atlassian.d.intSub"></span></div></div><div class="node" data-node="dev"><i data-lucide="server"></i><div><b data-i18n="projects.atlassian.d.dev"></b><span data-i18n="projects.atlassian.d.devSub"></span></div></div></div>
+                                <span class="wire" data-from="prod" data-to="ans" data-i18n="projects.atlassian.d.l1"></span>
+                                <span class="wire" data-from="ans" data-to="int dev" data-i18n="projects.atlassian.d.l2"></span>
+                            </div>
                         </figure>
                     </article>
                 </div>
@@ -194,7 +223,7 @@
                     <li class="skill">
                         <h3><i data-lucide="activity"></i><span data-i18n="skills.observability"></span></h3>
                         <p data-i18n="skills.observabilityText"></p>
-                        <ul class="tags"><li>Grafana</li><li>Healthchecks</li><li>Beszel</li></ul>
+                        <ul class="tags"><li>Prometheus</li><li>Loki</li><li>Grafana</li><li>Healthchecks.io</li></ul>
                     </li>
                     <li class="skill">
                         <h3><i data-lucide="database"></i><span data-i18n="skills.recovery"></span></h3>
@@ -221,8 +250,10 @@
                                 <li data-i18n-html="experience.schultech3"></li>
                                 <li data-i18n-html="experience.schultech4"></li>
                                 <li data-i18n-html="experience.schultech5"></li>
+                                <li data-i18n-html="experience.schultech6"></li>
+                                <li data-i18n-html="experience.schultech7"></li>
                             </ul>
-                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>GitHub Actions</li><li>Docker</li><li>Grafana</li><li>Cloudflare</li><li>NetBird</li><li>PostgreSQL</li></ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>GitHub Actions</li><li>PostgreSQL</li><li>Prometheus</li><li>Loki</li><li>Grafana</li><li>Caddy</li><li>NetBird</li></ul>
                         </div>
                     </li>
                     <li class="job">
@@ -234,8 +265,9 @@
                                 <li data-i18n-html="experience.polygran1"></li>
                                 <li data-i18n-html="experience.polygran2"></li>
                                 <li data-i18n-html="experience.polygran3"></li>
+                                <li data-i18n-html="experience.polygran4"></li>
                             </ul>
-                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Jira</li><li>Confluence</li><li>Linux</li><li>PostgreSQL</li></ul>
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Ansible</li><li>Jira Service Management</li><li>Confluence</li><li>ScriptRunner</li></ul>
                         </div>
                     </li>
                     <li class="job">
@@ -246,31 +278,8 @@
                             <ul class="bullets">
                                 <li data-i18n-html="experience.jinn1"></li>
                                 <li data-i18n-html="experience.jinn2"></li>
-                                <li data-i18n-html="experience.jinn3"></li>
                             </ul>
-                            <ul class="tags" data-i18n-aria="projects.techStack"><li>Linux</li><li>Nginx</li><li>GitHub Actions</li><li>DNS</li></ul>
-                        </div>
-                    </li>
-                    <li class="job">
-                        <div class="job__when"><time datetime="2024-04" data-i18n="experience.tuiDate"></time></div>
-                        <div class="job__body">
-                            <h3 data-i18n="experience.tuiRole"></h3>
-                            <p class="job__company">TUI Group Schweiz</p>
-                            <ul class="bullets">
-                                <li data-i18n-html="experience.tui1"></li>
-                            </ul>
-                            
-                        </div>
-                    </li>
-                    <li class="job">
-                        <div class="job__when"><time datetime="2019-09" data-i18n="experience.wemakeDate"></time></div>
-                        <div class="job__body">
-                            <h3 data-i18n="experience.wemakeRole"></h3>
-                            <p class="job__company"><a href="https://wemakefab.ru" target="_blank" rel="noopener">WEMAKEFAB<i data-lucide="arrow-up-right"></i></a></p>
-                            <ul class="bullets">
-                                <li data-i18n-html="experience.wemake1"></li>
-                            </ul>
-                            
+                            <ul class="tags" data-i18n-aria="projects.techStack"><li>TypeScript</li><li>Nginx</li><li>GitHub Actions</li></ul>
                         </div>
                     </li>
                 </ol>
@@ -286,6 +295,8 @@
                     <dl class="facts">
                         <div><dt data-i18n="about.focusLabel"></dt><dd data-i18n="about.focus"></dd></div>
                         <div><dt data-i18n="about.locationLabel"></dt><dd data-i18n="about.location"></dd></div>
+                        <div><dt data-i18n="about.languagesLabel"></dt><dd data-i18n="about.languages"></dd></div>
+                        <div><dt data-i18n="about.educationLabel"></dt><dd data-i18n="about.education"></dd></div>
                     </dl>
                 </div>
             </section>
@@ -302,14 +313,79 @@
                 </div>
             </section>
         </main>
-        <footer class="footer container">
-            <p>© <span id="current-year">2026</span> Amal Yuldashev</p>
-            <ul class="social">
-                <li><a href="https://github.com/crow-arrow" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub" id="github"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.0124 0C6.71094 0 0 6.76041 0 15.124C0 21.8094 4.29993 27.4685 10.2651 29.4714C11.0109 29.622 11.284 29.146 11.284 28.7456C11.284 28.395 11.2595 27.1931 11.2595 25.9409C7.08337 26.8425 6.21374 24.138 6.21374 24.138C5.54261 22.3853 4.54822 21.9348 4.54822 21.9348C3.18139 21.0083 4.64778 21.0083 4.64778 21.0083C6.16396 21.1085 6.95953 22.5607 6.95953 22.5607C8.30148 24.8642 10.4639 24.2133 11.3338 23.8126C11.458 22.836 11.8559 22.16 12.2784 21.7845C8.94771 21.4339 5.44336 20.1319 5.44336 14.3225C5.44336 12.6699 6.0395 11.3178 6.98412 10.2663C6.83508 9.89079 6.31299 8.33804 7.13346 6.25983C7.13346 6.25983 8.40104 5.85912 11.2592 7.81227C12.4828 7.48121 13.7448 7.3128 15.0124 7.31138C16.28 7.31138 17.5721 7.48685 18.7654 7.81227C21.6238 5.85912 22.8914 6.25983 22.8914 6.25983C23.7118 8.33804 23.1894 9.89079 23.0404 10.2663C24.0099 11.3178 24.5815 12.6699 24.5815 14.3225C24.5815 20.1319 21.0771 21.4087 17.7215 21.7845C18.2685 22.2602 18.7405 23.1615 18.7405 24.5888C18.7405 26.617 18.7159 28.2447 18.7159 28.7453C18.7159 29.146 18.9894 29.622 19.7349 29.4717C25.7 27.4682 29.9999 21.8094 29.9999 15.124C30.0245 6.76041 23.289 0 15.0124 0Z" fill="currentColor"/></svg></a></li>
-                <li><a href="https://www.linkedin.com/in/amalyuldashev/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" id="linkedin"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_17_68)"><path d="M27.7793 0H2.21484C0.990234 0 0 0.966797 0 2.16211V27.832C0 29.0273 0.990234 30 2.21484 30H27.7793C29.0039 30 30 29.0273 30 27.8379V2.16211C30 0.966797 29.0039 0 27.7793 0ZM8.90039 25.5645H4.44727V11.2441H8.90039V25.5645ZM6.67383 9.29297C5.24414 9.29297 4.08984 8.13867 4.08984 6.71484C4.08984 5.29102 5.24414 4.13672 6.67383 4.13672C8.09766 4.13672 9.25195 5.29102 9.25195 6.71484C9.25195 8.13281 8.09766 9.29297 6.67383 9.29297ZM25.5645 25.5645H21.1172V18.6035C21.1172 16.9453 21.0879 14.8066 18.8027 14.8066C16.4883 14.8066 16.1367 16.6172 16.1367 18.4863V25.5645H11.6953V11.2441H15.9609V13.2012H16.0195C16.6113 12.0762 18.0645 10.8867 20.2266 10.8867C24.7324 10.8867 25.5645 13.8516 25.5645 17.707V25.5645V25.5645Z" fill="currentColor"/></g><defs><clipPath id="clip0_17_68"><rect width="30" height="30" fill="currentColor"/></clipPath></defs></svg></a></li>
-                <li><a href="https://api.whatsapp.com/send/?phone=491786871737" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" id="whatsapp"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 29.9999L2.10875 22.2962C0.807498 20.0412 0.12375 17.485 0.125 14.8637C0.12875 6.66873 6.79749 0 14.9912 0C18.9675 0.00125 22.7 1.55 25.5074 4.35999C28.3137 7.16998 29.8587 10.905 29.8574 14.8775C29.8537 23.0737 23.1849 29.7424 14.9912 29.7424C12.5037 29.7412 10.0525 29.1174 7.88123 27.9324L0 29.9999ZM8.24623 25.2412C10.3412 26.4849 12.3412 27.2299 14.9862 27.2312C21.7962 27.2312 27.3437 21.6887 27.3474 14.875C27.3499 8.04748 21.8287 2.51249 14.9962 2.50999C8.18123 2.50999 2.63749 8.05248 2.63499 14.865C2.63374 17.6462 3.44874 19.7287 4.81749 21.9075L3.56874 26.4674L8.24623 25.2412ZM22.48 18.4112C22.3875 18.2562 22.14 18.1637 21.7675 17.9775C21.3962 17.7912 19.57 16.8925 19.2287 16.7687C18.8887 16.645 18.6412 16.5825 18.3925 16.955C18.145 17.3262 17.4325 18.1637 17.2162 18.4112C17 18.6587 16.7825 18.69 16.4112 18.5037C16.04 18.3175 14.8425 17.9262 13.4237 16.66C12.32 15.675 11.5737 14.4587 11.3575 14.0862C11.1412 13.715 11.335 13.5137 11.52 13.3287C11.6875 13.1625 11.8912 12.895 12.0775 12.6775C12.2662 12.4625 12.3275 12.3075 12.4525 12.0587C12.5762 11.8112 12.515 11.5937 12.4212 11.4075C12.3275 11.2225 11.585 9.39373 11.2762 8.64998C10.9737 7.92623 10.6675 8.02373 10.44 8.01248L9.72748 7.99998C9.47998 7.99998 9.07748 8.09248 8.73748 8.46498C8.39748 8.83748 7.43748 9.73498 7.43748 11.5637C7.43748 13.3925 8.76873 15.1587 8.95373 15.4062C9.13998 15.6537 11.5725 19.4062 15.2987 21.015C16.185 21.3975 16.8775 21.6262 17.4162 21.7975C18.3062 22.08 19.1162 22.04 19.7562 21.945C20.47 21.8387 21.9537 21.0462 22.2637 20.1787C22.5737 19.31 22.5737 18.5662 22.48 18.4112Z" fill="currentColor"/></svg></a></li>
-                <li><a href="https://t.me/wimpell" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram" id="telegram"><svg aria-hidden="true" class="s-icon" fill="currentColor" width="30px" height="30px" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
-            </ul>
+        <nav class="tabbar" id="tabbar" data-i18n-aria="nav.menu">
+            <a class="tabbar__link" href="#hero"><i data-lucide="house"></i><span data-i18n="nav.start"></span></a>
+            <a class="tabbar__link" href="#projects"><i data-lucide="folder"></i><span data-i18n="nav.projects"></span></a>
+            <a class="tabbar__link" href="#skills"><i data-lucide="wrench"></i><span data-i18n="nav.skills"></span></a>
+            <a class="tabbar__link" href="#experience"><i data-lucide="briefcase"></i><span data-i18n="nav.experience"></span></a>
+            <a class="tabbar__link" href="#about"><i data-lucide="user"></i><span data-i18n="nav.about"></span></a>
+        </nav>
+        <script>
+            // Phones: the tab bar shows one section at a time, chosen by the URL hash. Without JavaScript every section stays visible.
+            (function () {
+                var main = document.getElementById("main");
+                var tabbar = document.getElementById("tabbar");
+                var tabs = tabbar.querySelectorAll(".tabbar__link");
+                var phone = window.matchMedia("(max-width: 640px)");
+                function show() {
+                    var id = location.hash.slice(1) || "hero";
+                    var target = document.getElementById(id);
+                    var section = target && target.closest("main > section");
+                    if (!section) return;
+                    var view = section.id === "contact" ? "hero" : section.id;
+                    var previous = tabbar.style.getPropertyValue("--tab");
+                    var changed = main.dataset.view && main.dataset.view !== view;
+                    main.dataset.view = view;
+                    Array.prototype.forEach.call(main.children, function (item) {
+                        item.classList.toggle("is-current", item.id === view);
+                    });
+                    tabs.forEach(function (tab, index) {
+                        if (tab.hash === "#" + view) {
+                            tab.setAttribute("aria-current", "page");
+                            tabbar.style.setProperty("--tab", index);
+                            // The new screen slides in from the side its tab is on.
+                            if (changed) main.dataset.slide = index > Number(previous) ? "forward" : "back";
+                        } else tab.removeAttribute("aria-current");
+                    });
+                    if (!phone.matches) return;
+                    if (target === section && id !== "contact") window.scrollTo({ top: 0, behavior: "instant" });
+                    else target.scrollIntoView({ behavior: "instant" });
+                }
+                window.addEventListener("hashchange", show);
+                // A second tap on the open tab goes back to its top.
+                tabbar.addEventListener("click", function (event) {
+                    var tab = event.target.closest("a");
+                    if (tab && tab.hash === location.hash) {
+                        event.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                });
+                // Jump instead of scrolling smoothly: images that load on the way can stop a long smooth scroll.
+                document.getElementById("home").addEventListener("click", function () {
+                    var root = document.documentElement;
+                    root.style.scrollBehavior = "auto";
+                    window.scrollTo(0, 0);
+                    setTimeout(function () {
+                        window.scrollTo(0, 0);
+                        root.style.scrollBehavior = "";
+                    }, 100);
+                });
+                show();
+            })();
+        </script>
+        <footer class="footer">
+            <div class="footer__inner container">
+                <p>© <span id="current-year">2026</span> Amal Yuldashev</p>
+                <nav class="footer__links" data-i18n-aria="legal.nav">
+                    <a href="/privacy/" data-i18n="legal.privacy"></a>
+                </nav>
+                <ul class="social">
+                    <li><a href="https://github.com/crow-arrow" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub" id="github"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.0124 0C6.71094 0 0 6.76041 0 15.124C0 21.8094 4.29993 27.4685 10.2651 29.4714C11.0109 29.622 11.284 29.146 11.284 28.7456C11.284 28.395 11.2595 27.1931 11.2595 25.9409C7.08337 26.8425 6.21374 24.138 6.21374 24.138C5.54261 22.3853 4.54822 21.9348 4.54822 21.9348C3.18139 21.0083 4.64778 21.0083 4.64778 21.0083C6.16396 21.1085 6.95953 22.5607 6.95953 22.5607C8.30148 24.8642 10.4639 24.2133 11.3338 23.8126C11.458 22.836 11.8559 22.16 12.2784 21.7845C8.94771 21.4339 5.44336 20.1319 5.44336 14.3225C5.44336 12.6699 6.0395 11.3178 6.98412 10.2663C6.83508 9.89079 6.31299 8.33804 7.13346 6.25983C7.13346 6.25983 8.40104 5.85912 11.2592 7.81227C12.4828 7.48121 13.7448 7.3128 15.0124 7.31138C16.28 7.31138 17.5721 7.48685 18.7654 7.81227C21.6238 5.85912 22.8914 6.25983 22.8914 6.25983C23.7118 8.33804 23.1894 9.89079 23.0404 10.2663C24.0099 11.3178 24.5815 12.6699 24.5815 14.3225C24.5815 20.1319 21.0771 21.4087 17.7215 21.7845C18.2685 22.2602 18.7405 23.1615 18.7405 24.5888C18.7405 26.617 18.7159 28.2447 18.7159 28.7453C18.7159 29.146 18.9894 29.622 19.7349 29.4717C25.7 27.4682 29.9999 21.8094 29.9999 15.124C30.0245 6.76041 23.289 0 15.0124 0Z" fill="currentColor"/></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/amalyuldashev/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" id="linkedin"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_17_68)"><path d="M27.7793 0H2.21484C0.990234 0 0 0.966797 0 2.16211V27.832C0 29.0273 0.990234 30 2.21484 30H27.7793C29.0039 30 30 29.0273 30 27.8379V2.16211C30 0.966797 29.0039 0 27.7793 0ZM8.90039 25.5645H4.44727V11.2441H8.90039V25.5645ZM6.67383 9.29297C5.24414 9.29297 4.08984 8.13867 4.08984 6.71484C4.08984 5.29102 5.24414 4.13672 6.67383 4.13672C8.09766 4.13672 9.25195 5.29102 9.25195 6.71484C9.25195 8.13281 8.09766 9.29297 6.67383 9.29297ZM25.5645 25.5645H21.1172V18.6035C21.1172 16.9453 21.0879 14.8066 18.8027 14.8066C16.4883 14.8066 16.1367 16.6172 16.1367 18.4863V25.5645H11.6953V11.2441H15.9609V13.2012H16.0195C16.6113 12.0762 18.0645 10.8867 20.2266 10.8867C24.7324 10.8867 25.5645 13.8516 25.5645 17.707V25.5645V25.5645Z" fill="currentColor"/></g><defs><clipPath id="clip0_17_68"><rect width="30" height="30" fill="currentColor"/></clipPath></defs></svg></a></li>
+                    <li><a href="https://api.whatsapp.com/send/?phone=491786871737" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp" id="whatsapp"><svg aria-hidden="true" class="s-icon" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 29.9999L2.10875 22.2962C0.807498 20.0412 0.12375 17.485 0.125 14.8637C0.12875 6.66873 6.79749 0 14.9912 0C18.9675 0.00125 22.7 1.55 25.5074 4.35999C28.3137 7.16998 29.8587 10.905 29.8574 14.8775C29.8537 23.0737 23.1849 29.7424 14.9912 29.7424C12.5037 29.7412 10.0525 29.1174 7.88123 27.9324L0 29.9999ZM8.24623 25.2412C10.3412 26.4849 12.3412 27.2299 14.9862 27.2312C21.7962 27.2312 27.3437 21.6887 27.3474 14.875C27.3499 8.04748 21.8287 2.51249 14.9962 2.50999C8.18123 2.50999 2.63749 8.05248 2.63499 14.865C2.63374 17.6462 3.44874 19.7287 4.81749 21.9075L3.56874 26.4674L8.24623 25.2412ZM22.48 18.4112C22.3875 18.2562 22.14 18.1637 21.7675 17.9775C21.3962 17.7912 19.57 16.8925 19.2287 16.7687C18.8887 16.645 18.6412 16.5825 18.3925 16.955C18.145 17.3262 17.4325 18.1637 17.2162 18.4112C17 18.6587 16.7825 18.69 16.4112 18.5037C16.04 18.3175 14.8425 17.9262 13.4237 16.66C12.32 15.675 11.5737 14.4587 11.3575 14.0862C11.1412 13.715 11.335 13.5137 11.52 13.3287C11.6875 13.1625 11.8912 12.895 12.0775 12.6775C12.2662 12.4625 12.3275 12.3075 12.4525 12.0587C12.5762 11.8112 12.515 11.5937 12.4212 11.4075C12.3275 11.2225 11.585 9.39373 11.2762 8.64998C10.9737 7.92623 10.6675 8.02373 10.44 8.01248L9.72748 7.99998C9.47998 7.99998 9.07748 8.09248 8.73748 8.46498C8.39748 8.83748 7.43748 9.73498 7.43748 11.5637C7.43748 13.3925 8.76873 15.1587 8.95373 15.4062C9.13998 15.6537 11.5725 19.4062 15.2987 21.015C16.185 21.3975 16.8775 21.6262 17.4162 21.7975C18.3062 22.08 19.1162 22.04 19.7562 21.945C20.47 21.8387 21.9537 21.0462 22.2637 20.1787C22.5737 19.31 22.5737 18.5662 22.48 18.4112Z" fill="currentColor"/></svg></a></li>
+                    <li><a href="https://t.me/wimpell" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram" id="telegram"><svg aria-hidden="true" class="s-icon" fill="currentColor" width="30px" height="30px" viewBox="0 0 25 20" xmlns="http://www.w3.org/2000/svg"><path d="m20.665 3.717-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
+                </ul>
+            </div>
         </footer>
         <div class="pop_up hiden">
         <div class="pop_up_container">
@@ -348,6 +424,7 @@
         challenge="/api/altcha"
         auto="onsubmit"
         ></altcha-widget>
+        <p class="form__note item-altcha"><span data-i18n="form.privacy"></span> <a href="/privacy/" target="_blank" data-i18n="legal.privacy"></a></p>
         <button type="submit" class="btn btn--primary item6" data-i18n="form.send"></button>
         </form>
         <button type="button" class="pop_up_close icon-btn" data-i18n-aria="form.close"><i data-lucide="x"></i></button>

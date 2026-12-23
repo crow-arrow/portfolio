@@ -3,16 +3,23 @@ import { inject } from "@vercel/analytics";
 import { injectSpeedInsights } from "@vercel/speed-insights";
 import { initI18n } from "./i18n.js";
 import { initIcons } from "./icons.js";
-import "./tracking.js";
+import { statisticsAllowed } from "./consent.js";
+import { initTheme } from "./theme.js";
+import { startTracking } from "./tracking.js";
+import { initWires } from "./wires.js";
 import "./modal.js";
 
 clearLegacyClientCaches().catch(() => {});
-inject();
-injectSpeedInsights();
+if (statisticsAllowed()) {
+  inject();
+  injectSpeedInsights();
+  startTracking();
+}
 
 initI18n();
 initIcons();
 initTheme();
+initWires();
 initNavigation();
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
@@ -32,14 +39,6 @@ async function clearLegacyClientCaches() {
     sessionStorage.setItem("portfolio-sw-cleared", "1");
     window.location.reload();
   }
-}
-
-// The inline script in index.html sets the theme before the first paint.
-function initTheme() {
-  document.getElementById("theme-switch").addEventListener("click", () => {
-    const isLight = document.documentElement.classList.toggle("litemode");
-    localStorage.setItem("theme", isLight ? "light" : "dark");
-  });
 }
 
 function initNavigation() {
@@ -63,16 +62,34 @@ function initNavigation() {
     if (event.key === "Escape") setOpen(false);
   });
 
-  // Highlight the section in the middle of the screen.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-        links.forEach((link) => {
-          link.classList.toggle("is-active", link.hash === `#${entry.target.id}`);
-        });
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+  // The glider sits under the active link and follows the pointer or the focus.
+  const moveGlider = (link) => {
+    nav.classList.toggle("has-glider", Boolean(link));
+    if (link) nav.style.setProperty("--index", links.indexOf(link));
+  };
+  const showActive = () => moveGlider(links.find((link) => link.classList.contains("is-active")));
+
+  links.forEach((link) => {
+    link.addEventListener("pointerenter", () => moveGlider(link));
+    link.addEventListener("focus", () => moveGlider(link));
+  });
+  nav.addEventListener("pointerleave", showActive);
+  nav.addEventListener("focusout", showActive);
+
+  const header = document.querySelector(".header");
+  const markScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
+
+  // The active section is the last one that starts above the middle of the screen.
+  const sections = [...document.querySelectorAll("main > section")];
+  const markActive = () => {
+    const middle = window.innerHeight * 0.45;
+    const current = sections.findLast((section) => section.getBoundingClientRect().top <= middle);
+    links.forEach((link) => link.classList.toggle("is-active", link.hash === `#${current?.id}`));
+    if (!nav.matches(":hover")) showActive();
+  };
+  window.addEventListener("scroll", markActive, { passive: true });
+  window.addEventListener("resize", markActive);
+  markActive();
 }

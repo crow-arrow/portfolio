@@ -1,11 +1,12 @@
 {
   "meta": {
-    "title": "Amal Yuldashev — DevOps Engineer | Cloud & Infrastructure Automation",
-    "description": "DevOps engineer in Germany. Infrastructure as code with Ansible, zero-downtime releases with GitHub Actions and Docker, monitoring across 100+ school sites, and backups that are tested by restoring them.",
+    "title": "Amal Yuldashev — Infrastructure & DevOps Engineer",
+    "description": "Infrastructure and DevOps engineer in Ulm, Germany. Linux, Docker, Ansible and CI/CD, zero-downtime releases, monitoring, and backups that are tested by restoring them.",
     "ogDescription": "Infrastructure as code, zero-downtime delivery, observability and tested backups."
   },
   "nav": {
     "home": "Home page",
+    "start": "Home",
     "skip": "Skip to content",
     "menu": "Menu",
     "theme": "Switch between light and dark theme",
@@ -17,20 +18,26 @@
     "hireMe": "Contact"
   },
   "hero": {
-    "role": "Amal Yuldashev · DevOps Engineer",
+    "role": "Amal Yuldashev · Infrastructure & DevOps Engineer",
     "title": "Infrastructure you can rebuild from code and restore when it breaks",
     "lead": "I look at the whole system: how requests get in, how services depend on each other, how changes reach production, and what happens when a part fails. Then I turn it into code, monitoring and tested recovery. My next step is cloud engineering and architecture.",
     "viewCv": "View CV",
-    "note": "Based in Germany",
+    "note": "Based in Ulm, Germany",
     "portraitAlt": "Portrait of Amal Yuldashev",
-    "m1v": "100+",
-    "m1": "school sites monitored with Grafana",
-    "m2v": "40 → 5 min",
-    "m2": "Jira and Confluence environment sync",
-    "m3v": "18 → 11 s",
-    "m3": "startup of devices and services",
-    "m4v": "Zero-downtime",
-    "m4": "releases with GitHub Actions and Docker"
+    "m1k": "Remote configuration",
+    "m1v": "100+ devices",
+    "m1": "Raspberry Pi, managed through a cloud platform",
+    "m2k": "Jira and Confluence",
+    "m2from": "40 min",
+    "m2to": "5–10 min",
+    "m2": "per update with Ansible, about 40 instances",
+    "m3k": "Touch-display boot time",
+    "m3from": "18 s",
+    "m3to": "11 s",
+    "m3": "moved from Python to Go & Chromium to LVGL",
+    "m4k": "Releases",
+    "m4v": "Zero downtime",
+    "m4": "automated with health checks"
   },
   "projects": {
     "eyebrow": "Projects",
@@ -62,47 +69,48 @@
         "cold": "Cold disk",
         "coldSub": "unmounted between runs",
         "drill": "restore drill and job status",
-        "check": "Healthchecks",
+        "check": "Healthchecks.io",
         "checkSub": "alerts on failure or silence"
       }
     },
     "cloud": {
       "meta": "Schultech GmbH · 2026 – present",
-      "title": "Cloud Manager: device fleet for 100+ schools",
+      "title": "Cloud Manager: remote control of 100+ Raspberry Pi devices",
       "lead": "A platform to monitor, configure and operate media technology in schools across Germany. In active development.",
-      "b1": "<strong>Fleet management:</strong> configuration and status of Raspberry Pi devices at every site.",
-      "b2": "<strong>Secure access:</strong> SSO (OAuth2), 2FA and role-based access behind Cloudflare; sites are reached through NetBird.",
-      "b3": "<strong>Faster startup:</strong> reworked selected services and cut startup from 18 to 11 seconds.",
-      "b4": "<strong>Operations:</strong> servers built with Ansible, zero-downtime releases, Grafana monitoring and alerting.",
+      "b1": "<strong>Remote configuration:</strong> changes reach the devices from the cloud platform through a WebSocket proxy, without a visit on site.",
+      "b2": "<strong>Secure access:</strong> SSO (OAuth2), 2FA and role-based access.",
+      "b3": "<strong>Next step, software updates:</strong> I lead the NetBird rollout for updating binaries and services on the devices, replacing manual and on-site work.",
+      "b4": "<strong>Operations:</strong> zero-downtime releases with health checks, nightly and pre-deploy PostgreSQL backups with restore drills.",
       "diagram": "Architecture of Cloud Manager",
       "d": {
         "ops": "Operations team",
         "opsSub": "SSO · 2FA · RBAC",
-        "edge": "Cloudflare",
+        "edge": "Caddy",
         "core": "Cloud Manager",
         "coreSub": "configuration · status · control",
-        "net": "NetBird · cloud proxy",
+        "net": "WebSocket",
+        "metrics": "metrics",
         "pi": "Raspberry Pi",
-        "piSub": "100+ schools",
+        "piSub": "100+ devices",
         "obs": "Grafana",
         "obsSub": "metrics and alerts"
       }
     },
     "atlassian": {
       "meta": "Polygran GmbH · 2025 – 2026",
-      "title": "Atlassian environment sync: 40 minutes down to 5",
-      "lead": "Enterprise Jira and Confluence need test environments that match production. I automated the refresh with Ansible.",
-      "b1": "<strong>87% faster:</strong> from 40 minutes to 5 across production, integration and development.",
+      "title": "Atlassian updates: from 40 minutes to 5–10",
+      "lead": "Jira and Confluence test environments have to match production. I replaced the script-based updates with Ansible.",
+      "b1": "<strong>Faster:</strong> each update takes 5–10 minutes instead of 40.",
       "b2": "<strong>Repeatable:</strong> database, files and environment-specific settings are handled by one playbook run.",
-      "b3": "<strong>More robust:</strong> removed a single point of failure from the old process.",
-      "diagram": "Flow of the Atlassian environment sync",
+      "b3": "<strong>At scale:</strong> about 40 development and integration instances.",
+      "diagram": "Flow of the Atlassian environment updates",
       "d": {
         "prod": "Production",
         "prodSub": "Jira · Confluence",
         "l1": "database and files",
         "ans": "Ansible",
         "ansSub": "restore, adapt settings, restart",
-        "l2": "5 min instead of 40",
+        "l2": "5–10 min instead of 40",
         "int": "Integration",
         "intSub": "refreshed copy",
         "dev": "Development",
@@ -110,15 +118,15 @@
       }
     },
     "affiliate": {
-      "meta": "Jinn Limited · January 2025",
+      "meta": "Jinn Limited LLC · January 2025",
       "title": "B2B affiliate and partner API platform",
       "gallery": "Open screenshots of the affiliate platform",
-      "lead": "REST API and dashboard for travel partners, with API keys, rate limiting, authentication and commission logic."
+      "lead": "Custom platform for travel partners: API-based referral tracking, API keys, rate limiting, authentication and commission logic."
     },
     "invoicing": {
       "meta": "Polygran GmbH · September 2025",
       "title": "Invoicing and freelancer platform",
-      "lead": "Internal platform for freelancers, invoice tracking and payouts, with strict role-based access and validated financial data."
+      "lead": "A bank's platform for managing freelancers: time booking, invoicing and payouts, with strict role-based access and validated financial data."
     }
   },
   "skills": {
@@ -139,53 +147,53 @@
     "integrations": "Integrations",
     "appendOnly": "Append-only backups",
     "platformsLabel": "Enterprise platforms",
-    "platforms": "Jira, Confluence, Bitbucket, ScriptRunner",
-    "codeLabel": "Scripting and code",
-    "code": "Bash, Python, Go, TypeScript, SQL"
+    "platforms": "Jira Service Management (ITSM, with the ScriptRunner app), Confluence, Bitbucket",
+    "codeLabel": "Code and AI tools",
+    "code": "Bash, Python (FastAPI), Go, TypeScript, React, Node.js, Claude Code"
   },
   "experience": {
     "eyebrow": "Experience",
     "title": "Where I have worked",
-    "schultechRole": "Software & DevOps Engineer",
     "schultechDate": "May 2026 – Present",
-    "schultech1": "<strong>DevOps & Infrastructure:</strong> Built and maintained server infrastructure from scratch with <strong>Ansible</strong>; shipped zero-downtime releases with <strong>GitHub Actions</strong>, Bash, and <strong>Docker</strong>.",
-    "schultech2": "<strong>Observability:</strong> Configured <strong>Grafana</strong> monitoring and alerting for host health, container metrics, and application latency across <strong>100+ school sites</strong>.",
-    "schultech3": "<strong>Platform and security:</strong> Run Cloud Manager for <strong>100+ schools</strong> in Germany: device configuration and status over a private network, with single sign-on, 2FA and role-based access in front.",
-    "schultech4": "<strong>Architecture and performance:</strong> Reworked selected services and cut device and service startup from <strong>18 seconds to 11</strong>; connected on-site hardware to the platform through APIs.",
-    "schultech5": "<strong>Operations tooling:</strong> Built the interfaces the operations team uses every day.",
-    "polygranRole": "Atlassian Solutions Engineer & Software Developer",
+    "schultechRole": "Software & DevOps Engineer",
+    "schultech1": "<strong>Platform:</strong> Run Cloud Manager to configure <strong>100+ Raspberry Pi devices</strong> remotely through a WebSocket proxy, with SSO, 2FA and role-based access.",
+    "schultech2": "<strong>Delivery:</strong> Built zero-downtime deployments to staging and production with health checks (<strong>GitHub Actions</strong>).",
+    "schultech3": "<strong>Recovery:</strong> Automated nightly and pre-deploy <strong>PostgreSQL</strong> backups, with restore drills and checksum checks.",
+    "schultech4": "<strong>Observability:</strong> Set up dashboards and alerting for internal web applications (<strong>Prometheus, Loki, Grafana</strong>).",
+    "schultech5": "<strong>AI-assisted development:</strong> Co-led the shift to working with Claude: shared skills, end-to-end tests and changelogs cut the open-bug backlog from up to 200 to <strong>20–30</strong>. Used it to build an SSH provisioning tool for Raspberry Pi controllers in a few days.",
+    "schultech6": "<strong>Performance:</strong> Cut touch-display boot time from <strong>18 seconds to 11</strong> by moving from Python and Chromium to Go and LVGL.",
+    "schultech7": "<strong>Network:</strong> Leading the <strong>NetBird</strong> rollout for remote updates of binaries and services on Raspberry Pi devices, replacing manual and on-site work.",
     "polygranDate": "June 2025 – April 2026",
-    "polygran1": "<strong>Infrastructure automation:</strong> Cut enterprise Jira and Confluence sync from 40 minutes to 5 across production, integration, and development, and removed a single point of failure (87%, <strong>Ansible</strong>).",
-    "polygran2": "<strong>Internal platforms:</strong> Built a multi-tenant banking dashboard for invoicing, financial analytics and user activity, and the SIB dashboard for operational KPIs.",
-    "polygran3": "<strong>Enterprise Consulting:</strong> Designed workflows, permissions, and API integrations with stakeholders (<strong>Jira</strong>, <strong>Confluence</strong>, <strong>Bitbucket</strong>, ScriptRunner).",
-    "jinnRole": "Founder & Lead Systems Architect",
+    "polygranRole": "Atlassian Solutions Engineer & Software Developer",
+    "polygran1": "<strong>Automation:</strong> Replaced script-based Jira and Confluence updates with <strong>Ansible</strong> across about 40 development and integration instances, cutting each update from 40 minutes to <strong>5–⁠10</strong>.",
+    "polygran2": "<strong>Atlassian:</strong> Administered workflows, SLA tracking and automation (<strong>Jira Service Management</strong> with the ScriptRunner app).",
+    "polygran3": "<strong>Client work:</strong> Ran client discovery and supported pre-sales with technical requirements and API integrations.",
+    "polygran4": "<strong>Banking systems:</strong> Built a multi-tenant banking dashboard for invoicing and financial analytics, and a system for a bank to manage its freelancers: time booking, invoicing and payments.",
     "jinnDate": "July 2024 – April 2026",
-    "jinn1": "<strong>Platform:</strong> Built the travel platform and took production from an empty server to automated releases, including web server, processes and DNS.",
-    "jinn2": "<strong>Integrations:</strong> Designed the connections from the B2B affiliate platform to external travel systems, with API keys, rate limits and background jobs.",
-    "jinn3": "<strong>Delivery:</strong> Automated build and deployment with <strong>GitHub Actions</strong> and set the boundaries other engineers use to maintain the code.",
-    "tuiRole": "Head of Department",
-    "tuiDate": "April 2024 – August 2024",
-    "tui1": "Led departmental processes for a TUI Group operation: KPI analysis, workflows between teams, and day-to-day targets with neighbouring teams.",
-    "wemakeRole": "Frontend Developer",
-    "wemakeDate": "September 2019 – April 2023",
-    "wemake1": "Built responsive web applications, including a reusable UI library that shortened feature delivery by about 30%."
+    "jinnRole": "Founder & Lead Systems Architect (part-time)",
+    "jinn1": "<strong>Platform:</strong> As sole technical founder, designed and built the full platform: custom booking system, affiliate platform with API-based referral tracking, CRM integration and automated lead capture.",
+    "jinn2": "<strong>Delivery:</strong> Took production from an empty server to automated releases (TypeScript, <strong>Nginx</strong>, <strong>GitHub Actions</strong>)."
   },
   "about": {
     "eyebrow": "About",
     "title": "From application to architecture",
-    "p1": "I started with the part users see and moved step by step to backend, operations and system architecture. At Schultech I built the server infrastructure from scratch and am responsible for releases, monitoring and the platform behind 100+ school sites.",
+    "p1": "I started with the part users see and moved step by step to backend, operations and system architecture. At Schultech I run Cloud Manager, a platform that configures 100+ devices remotely, and take care of releases, backups and monitoring.",
     "p2": "Code is getting easier to produce. What matters is understanding how the parts work together, what each decision costs and what breaks first. I enjoy explaining that to clients and teams in plain language.",
-    "p3": "The direction I am working towards is cloud engineering and, in the longer term, cloud architecture.",
+    "p3": "I am now actively practicing Kubernetes, Terraform and AWS. The direction I am working towards is cloud engineering and, in the longer term, cloud architecture.",
     "focusLabel": "Focus",
     "focus": "DevOps, platform and cloud engineering",
     "locationLabel": "Location",
-    "location": "Germany"
+    "location": "Ulm, Germany",
+    "languagesLabel": "Languages",
+    "languages": "German (near-native)\nEnglish (fluent)\nRussian (native)",
+    "educationLabel": "Education",
+    "education": "Bachelor's degree\nIT Project Management certificate"
   },
   "contact": {
     "title": "Let's talk",
     "text": "About a DevOps or cloud role, or an infrastructure problem you want solved.",
     "write": "Send a message",
-    "email": "amalyuldashev@gmail.com"
+    "email": "Send an email"
   },
   "form": {
     "intro": "Send me a message",
@@ -204,6 +212,16 @@
     "phoneInvalid": "Phone number is invalid. It must start with '+' and contain 7-15 digits.",
     "altchaFailed": "Verification failed. Please try again.",
     "success": "Message sent successfully!",
-    "error": "There was an error sending the message."
+    "error": "There was an error sending the message.",
+    "privacy": "How I handle your data:"
+  },
+  "legal": {
+    "nav": "Legal information",
+    "privacy": "Privacy policy",
+    "back": "Back to the home page",
+    "statsOn": "Statistics are on for this browser.",
+    "statsOff": "Statistics are off for this browser.",
+    "turnOff": "Turn statistics off",
+    "turnOn": "Turn statistics on"
   }
 }

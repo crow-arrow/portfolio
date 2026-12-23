@@ -178,5 +178,10 @@ function apiDevPlugin() {
 }
 
 export default defineConfig(({ command }) => ({
+  build: {
+    rollupOptions: {
+      input: ["index.html", "privacy/index.html"],
+    },
+  },
   plugins: command === "serve" ? [staticTexts(), apiDevPlugin()] : [staticTexts()],
 }));

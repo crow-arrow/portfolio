@@ -73,16 +73,23 @@
 .next {
   position: absolute;
   top: 50%;
-  width: 52px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   transform: translateY(-50%);
-  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: var(--border-radius-button);
+  background: var(--color-control);
+  box-shadow: var(--control-shadow);
   color: var(--color-text);
-  box-shadow: var(--box-shadow);
-  text-align: center;
-  font-size: 30px;
-  padding: 4px 10px 6px;
-  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
   cursor: pointer;
+}
+
+.prev:hover,
+.next:hover {
+  background: var(--color-control-hover);
 }
 
 .prev {
@@ -94,7 +101,5 @@
 
 .prev:active,
 .next:active {
-  background-color: var(--color-background);
-  color: var(--color-accent);
-  box-shadow: var(--box-shadow-inset-2);
+  color: var(--color-accent-text);
 }
