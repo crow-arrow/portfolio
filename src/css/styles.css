@@ -501,6 +501,10 @@ html[lang="de"] .lang-switch__btn[data-lang="de"] {
   font-size: 1.1rem;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
