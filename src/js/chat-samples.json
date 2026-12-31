@@ -1,0 +1,14 @@
+{
+  "en": {
+    "clients": "Our role is client-facing. Where has Amal worked directly with clients, and on what?",
+    "results": "Which of Amal's results can be measured, and what are the numbers?",
+    "ai": "How does Amal work with an AI coding agent on Family Cloud?",
+    "start": "When could Amal start a new job?"
+  },
+  "de": {
+    "clients": "Unsere Stelle hat viel Kundenkontakt. Wo hat Amal direkt mit Kunden gearbeitet, und woran?",
+    "results": "Welche Ergebnisse von Amal sind messbar, und wie lauten die Zahlen?",
+    "ai": "Wie hat Amal das Team bei Schultech beim Arbeiten mit KI unterstützt?",
+    "start": "Ab wann könnte Amal eine neue Stelle antreten?"
+  }
+}

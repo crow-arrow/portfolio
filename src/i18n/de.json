@@ -185,7 +185,7 @@
     "locationLabel": "Standort",
     "location": "Ulm, Deutschland",
     "languagesLabel": "Sprachen",
-    "languages": "Deutsch (nahezu muttersprachlich)\nEnglisch (fließend)\nRussisch (Muttersprache)",
+    "languages": "Deutsch (nahezu muttersprachlich)\nEnglisch (fließend)\nRussisch (Muttersprache)\nSpanisch (Grundkenntnisse)",
     "educationLabel": "Ausbildung",
     "education": "Bachelorabschluss\nZertifikat IT-Projektmanagement"
   },
@@ -223,5 +223,40 @@
     "statsOff": "Die Statistik ist für diesen Browser ausgeschaltet.",
     "turnOff": "Statistik ausschalten",
     "turnOn": "Statistik einschalten"
+  },
+  "chat": {
+    "open": "KI fragen",
+    "title": "Fragen zu Amal",
+    "newChat": "Neuer Chat",
+    "history": "Chatverlauf",
+    "sidebar": "Chatverlauf ein- oder ausblenden",
+    "search": "Suchen…",
+    "today": "Heute",
+    "week": "Letzte Woche",
+    "older": "Älter",
+    "now": "jetzt",
+    "remove": "Diesen Chat löschen",
+    "none": "Noch keine Chats",
+    "noMatch": "Nichts gefunden",
+    "expand": "Vollbild",
+    "shrink": "Vollbild verlassen",
+    "close": "Chat schließen",
+    "welcome": "Was möchten Sie wissen?",
+    "placeholder": "Fragen Sie etwas über Amal…",
+    "send": "Senden",
+    "thinking": "Ich lese die Dokumente…",
+    "note": "KI-Antworten aus Amals Unterlagen, Fehler sind möglich. <a href=\"/privacy/\">Datenschutz</a>",
+    "failed": "Ich konnte gerade keine Antwort bekommen. Bitte versuchen Sie es gleich noch einmal.",
+    "limit": "Das waren für den Moment viele Fragen. Bitte versuchen Sie es später noch einmal oder schreiben Sie Amal direkt.",
+    "s": {
+      "clients": "Kundenarbeit",
+      "clientsSub": "Wo und woran",
+      "results": "Ergebnisse",
+      "resultsSub": "In Zahlen",
+      "ai": "Arbeiten mit KI",
+      "aiSub": "Unterstützung fürs Team",
+      "start": "Verfügbarkeit",
+      "startSub": "Möglicher Starttermin"
+    }
   }
 }
