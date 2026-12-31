@@ -71,6 +71,7 @@
                         <button type="button" class="lang-switch__btn" data-lang="de" aria-pressed="false">DE</button>
                     </div>
                     <button type="button" class="icon-btn" id="theme-switch" data-i18n-aria="nav.theme"><span class="only-dark"><i data-lucide="sun"></i></span><span class="only-light"><i data-lucide="moon"></i></span></button>
+                    <button type="button" class="btn chat-open" id="chat-open" aria-controls="chat" aria-expanded="false" data-i18n-aria="chat.open"><i data-lucide="sparkles"></i><span data-i18n="chat.open"></span></button>
                     <button type="button" class="btn btn--primary js-open-popup" id="open_pop_up" data-i18n="nav.hireMe"></button>
                     <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="nav" aria-expanded="false" data-i18n-aria="nav.menu"><span class="nav-toggle__open"><i data-lucide="menu"></i></span><span class="nav-toggle__close"><i data-lucide="x"></i></span></button>
                 </div>
@@ -374,6 +375,45 @@
                 show();
             })();
         </script>
+        <section class="chat" id="chat" role="dialog" data-i18n-aria="chat.title" hidden>
+            <div class="chat__history" id="chat-history" role="group" data-i18n-aria="chat.history" hidden>
+                <label class="chat__search"><input type="search" id="chat-search" autocomplete="off" data-i18n-placeholder="chat.search" data-i18n-aria="chat.search"><i data-lucide="search"></i></label>
+                <div class="chat__list" id="chat-list"></div>
+                <button type="button" class="chat__new js-chat-new"><i data-lucide="plus"></i><span data-i18n="chat.newChat"></span></button>
+            </div>
+            <template id="chat-item"><li class="chat__item"><button type="button" class="chat__item-open"><span></span><time></time></button><button type="button" class="chat__item-remove"><i data-lucide="trash-2"></i></button></li></template>
+            <div class="chat__main">
+                <header class="chat__head">
+                    <button type="button" class="icon-btn chat__side" id="chat-side" aria-controls="chat-history" data-i18n-aria="chat.sidebar"><i data-lucide="panel-left"></i></button>
+                    <button type="button" class="chat__title" id="chat-title" aria-controls="chat-history" aria-expanded="false"><span></span><i data-lucide="chevron-down"></i></button>
+                    <button type="button" class="icon-btn js-chat-new" data-i18n-aria="chat.newChat"><i data-lucide="plus"></i></button>
+                    <button type="button" class="icon-btn chat__size" id="chat-size" aria-pressed="false" data-i18n-aria="chat.expand"><span class="chat__grow"><i data-lucide="maximize-2"></i></span><span class="chat__shrink"><i data-lucide="minimize-2"></i></span></button>
+                    <button type="button" class="icon-btn" id="chat-close" data-i18n-aria="chat.close"><i data-lucide="x"></i></button>
+                </header>
+                <div class="chat__canvas" id="chat-canvas">
+                    <div class="chat__scroll" id="chat-scroll">
+                        <div class="chat__start">
+                            <span class="chat__orb" aria-hidden="true"></span>
+                            <p class="chat__welcome" data-i18n="chat.welcome"></p>
+                            <ul class="chat__cards">
+                                <li><button type="button" class="chat__card" data-sample="clients"><i data-lucide="users"></i><span><b data-i18n="chat.s.clients"></b><small data-i18n="chat.s.clientsSub"></small></span></button></li>
+                                <li><button type="button" class="chat__card" data-sample="results"><i data-lucide="activity"></i><span><b data-i18n="chat.s.results"></b><small data-i18n="chat.s.resultsSub"></small></span></button></li>
+                                <li><button type="button" class="chat__card" data-sample="ai"><i data-lucide="terminal"></i><span><b data-i18n="chat.s.ai"></b><small data-i18n="chat.s.aiSub"></small></span></button></li>
+                                <li><button type="button" class="chat__card" data-sample="start"><i data-lucide="briefcase"></i><span><b data-i18n="chat.s.start"></b><small data-i18n="chat.s.startSub"></small></span></button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <template id="chat-loader"><svg class="loader" viewBox="0 -18 153 50" aria-hidden="true"><g class="loader__move"><g class="loader__hop"><circle class="loader__dot" r="4.5"/></g></g></svg></template>
+                <form class="chat__form" id="chat-form">
+                    <div class="chat__box">
+                        <textarea id="chat-input" rows="1" maxlength="500" enterkeyhint="send" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.placeholder"></textarea>
+                        <button type="submit" class="chat__send" id="chat-send" data-i18n-aria="chat.send" disabled><i data-lucide="arrow-up"></i></button>
+                    </div>
+                    <p class="chat__note" data-i18n-html="chat.note"></p>
+                </form>
+            </div>
+        </section>
         <footer class="footer">
             <div class="footer__inner container">
                 <p>© <span id="current-year">2026</span> Amal Yuldashev</p>

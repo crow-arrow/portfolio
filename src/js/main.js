@@ -1,6 +1,7 @@
 import "../css/styles.css";
 import { inject } from "@vercel/analytics";
 import { injectSpeedInsights } from "@vercel/speed-insights";
+import { initChat } from "./chat.js";
 import { initI18n } from "./i18n.js";
 import { initIcons } from "./icons.js";
 import { statisticsAllowed } from "./consent.js";
@@ -21,6 +22,7 @@ initIcons();
 initTheme();
 initWires();
 initNavigation();
+initChat();
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 

@@ -223,5 +223,40 @@
     "statsOff": "Statistics are off for this browser.",
     "turnOff": "Turn statistics off",
     "turnOn": "Turn statistics on"
+  },
+  "chat": {
+    "open": "Ask AI",
+    "title": "Ask about Amal",
+    "newChat": "New chat",
+    "history": "Chat history",
+    "sidebar": "Show or hide the chat history",
+    "search": "Search…",
+    "today": "Today",
+    "week": "Past week",
+    "older": "Older",
+    "now": "now",
+    "remove": "Delete this chat",
+    "none": "No chats yet",
+    "noMatch": "Nothing found",
+    "expand": "Full screen",
+    "shrink": "Leave full screen",
+    "close": "Close chat",
+    "welcome": "What would you like to know?",
+    "placeholder": "Ask about Amal…",
+    "send": "Send",
+    "thinking": "Reading the documents…",
+    "note": "AI answers from Amal's documents, mistakes are possible. <a href=\"/privacy/\">Privacy</a>",
+    "failed": "I could not get an answer just now. Please try again in a moment.",
+    "limit": "That was a lot of questions for now. Please try again later or write to Amal directly.",
+    "s": {
+      "clients": "Client work",
+      "clientsSub": "Where and on what",
+      "results": "Results",
+      "resultsSub": "In numbers",
+      "ai": "Working with AI",
+      "aiSub": "Who decides, who writes",
+      "start": "Availability",
+      "startSub": "When Amal could start"
+    }
   }
 }
